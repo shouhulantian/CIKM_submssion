@@ -1,0 +1,1726 @@
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+%Including images in your LaTeX document requires adding
+%additional package(s)
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+%\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\newcommand{\steffen}[1]{\textcolor{red}{Steffen: #1}}
+\newcommand{\jiaxin}[1]{\textcolor{blue}{Jiaxin: #1}}
+\newcommand{\daniel}[1]{\textcolor{orange}{Daniel: #1}}
+\newcommand{\osama}[1]{\textcolor{green}{Osama: #1}}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+%Including images in your LaTeX document requires adding
+%additional package(s)
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds,calc,arrows.meta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\usepackage{tabularx}
+\usepackage{mathptmx}
+\newcommand{\Tau}{T}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{cleveref}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{booktabs}  % For \toprule, \midrule, etc.
+\usepackage{adjustbox}
+\newtheorem{definition}{Definition}
+\setlength{\intextsep}{0pt}    % Vertical space above/below wrapped floats
+\newcommand{\ModelName}{FITTER}
+\newcommand{\parabold}[1]{\vspace{2pt}\noindent\textbf{#1}}
+%\usepackage[skip=10pt]{caption}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{newfloat}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+\title{Towards Fully-inductive Inference on Temporal Knowledge Graph}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\}
+
+%\author{
+%  \textbf{First Author\textsuperscript{1}},
+%  \textbf{Second Author\textsuperscript{1,2}},
+%  \textbf{Third T. Author\textsuperscript{1}},
+%  \textbf{Fourth Author\textsuperscript{1}},
+%\\
+%  \textbf{Fifth Author\textsuperscript{1,2}},
+%  \textbf{Sixth Author\textsuperscript{1}},
+%  \textbf{Seventh Author\textsuperscript{1}},
+%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
+%\\
+%  \textbf{Ninth Author\textsuperscript{1}},
+%  \textbf{Tenth Author\textsuperscript{1}},
+%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
+%  \textbf{Twelfth Author\textsuperscript{1}},
+%\\
+%  \textbf{Thirteenth Author\textsuperscript{3}},
+%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
+%  \textbf{Fifteenth Author\textsuperscript{1}},
+%  \textbf{Sixteenth Author\textsuperscript{1}},
+%\\
+%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
+%  \textbf{Eighteenth Author\textsuperscript{3,4}},
+%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
+%  \textbf{Twentieth Author\textsuperscript{1}}
+%\\
+%\\
+%  \textsuperscript{1}Affiliation 1,
+%  \textsuperscript{2}Affiliation 2,
+%  \textsuperscript{3}Affiliation 3,
+%  \textsuperscript{4}Affiliation 4,
+%  \textsuperscript{5}Affiliation 5
+%\\
+%  \small{
+%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
+%  }
+%}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+%Temporal Knowledge Graphs (TKGs) represent temporal facts as quadruples $(s, p, o, \tau)$. Existing Temporal Knowledge Graph Embedding (TKGE) models perform link prediction tasks in transductive or semi-inductive settings, which means the entities, relations, and temporal information in the test graph are fully or partially observed during training. Such reliance on seen elements during inference limits the models’ ability to transfer to new domains and generalize to real-world scenarios. A central limitation is the difficulty in learning representations for entities, relations, and timestamps that are transferable and not tied to dataset-specific vocabularies. To overcome these limitations, we introduce the first fully-inductive approach to temporal knowledge graph link prediction. Our model employs sinusoidal positional encodings to capture fine-grained temporal patterns and generates adaptive entity and relation representations using message passing conditioned on both local and global temporal contexts. Our model design is agnostic to temporal granularity and time span, effectively addressing temporal discrepancies across TKGs and facilitating time-aware structural information transfer. As a scalable, and transferable model, \ModelName{} demonstrates strong fully-inductive performance on unseen temporal knowledge graphs, effectively generalizing to novel entities, relations, and timestamps. Extensive theoretical analysis and empirical evaluation show consistent improvements across various inductive temporal reasoning scenarios, moving toward more robust and transferable temporal knowledge graph inference.
+
+Temporal Knowledge Graphs (TKGs) represent temporal facts as quadruples $(s, p, o, \tau)$. Existing temporal knowledge graph embedding models perform link prediction in transductive or semi-inductive settings, where entities, relations, or timestamps in test graphs are observed during training. This reliance on seen elements limits their ability to generalize to new datasets and domains. A central limitation is the difficulty in learning representations for entities, relations, and timestamps that are transferable and not tied to dataset-specific vocabularies. To overcome these limitations, we introduce \ModelName{}, the first structural model for fully-inductive inference on temporal knowledge graphs, which is capable of generalizing to unseen entities, relations, and timestamps. \ModelName{} employs sinusoidal positional encodings to capture relative temporal ordering and learns adaptive entity and relation representations via temporal-aware message passing over local and global temporal contexts. The model is agnostic to temporal granularity and time span, enabling transferable temporal reasoning across heterogeneous TKGs. Extensive experiments on cross-dataset transfer benchmarks demonstrate that \ModelName{} consistently outperforms strong baselines in fully-inductive inference settings.
+\end{abstract}
+
+\section{Introduction}
+Many NLP applications require reasoning over facts that change over time: temporal question answering must resolve queries whose answers depend on the asked timestamp \citep{jia2021complex}; event forecasting from news streams must anticipate future interactions between entities; and temporal fact tracking must distinguish facts that were once true from those that remain true. Temporal Knowledge Graphs (TKGs) provide the structured substrate for these applications, representing time-sensitive facts as quadruples $(s, p, o, \tau)$, where $s$, $p$, $o$, and $\tau$ denote head entity, relation name, tail entity, and timestamp, respectively. TKGs have been studied across a range of NLP and information-extraction tasks, including question answering \citep{jia2021complex}, data integration \citep{10.5555/AAI30283568}, and entity alignment \citep{cai2024surveytemporalknowledgegraph}.
+
+Real-world deployments of TKG-based NLP systems rarely have the luxury of a single fixed graph: models trained on curated public benchmarks must be deployed to proprietary graphs in new domains, emerging events continuously introduce unseen entities and relations (e.g., new geopolitical actors, new scientific concepts), and annotated timestamps shift over time. These cold-start and cross-domain deployment scenarios make \emph{fully-inductive} temporal reasoning---reasoning on graphs whose entities, relations, \emph{and} timestamps were never observed during training---a prerequisite for scalable temporal NLP.
+
+Link prediction is the fundamental reasoning task on TKGs, and the one we focus on: given a query of the form $(?, p, o, \tau)$ or $(s, p, ?, \tau)$, the model must infer the missing head or tail entity at the specified timestamp $\tau$. Strong fully-inductive link-prediction performance is a prerequisite for downstream temporal NLP systems that need to reason over graphs they were not explicitly trained on.
+%However, existing temporal knowledge graph embedding methods that follow transductive or semi-inductive settings suffer from transferability issues. As shown in Fig. \ref{fig:inference_example} (a), the transductive setting (temporal knowledge graph interpolation) shares all the entities, relations, and timestamps information in both training and testing. Fig. \ref{fig:inference_example} (b) depicts the  semi-inductive setting (temporal knowledge graph extrapolation or forecasting), where the timestamp information in the test graph is not available during training. However, the entities and/or relations remain consistent between the training and test graphs.
+%However, existing temporal knowledge graph embedding methods operate in transductive or semi-inductive settings and suffer from limited transferability. In the transductive setting (Fig. \ref{fig:inference_example}a), entities, relations, and timestamps are shared between training and testing, while in the semi-inductive setting (Fig. \ref{fig:inference_example}b), test timestamps are unseen during training but entities and relations remain shared. This reliance on overlapping graph vocabularies limits generalization to new domains.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49\textwidth]{figs/Inference_example.pdf}
+    %\includegraphics{figs/Inference_example.pdf}
+    %\includegraphics[width=0.65\textwidth]{figs/inference_example.pdf}
+%     \caption{ Subfigure (a) shows the \textit{transductive} setting, where the test graph contains only entities, relation names, and timestamps that have already been seen during training.  
+% Subfigure (b) demonstrates the \textit{semi-inductive} setting, where all entities and relation names in the test graph are present in the training graph, but the timestamps (e.g., \texttt{2014-12-30}) are strictly later than those observed during training.  
+% Subfigure (c) illustrates the proposed \textit{fully-inductive} setting, where the test graph includes  unseen entities (e.g., \texttt{Mileva Marić}), relation names (e.g., \texttt{lives in}), and timestamps (e.g., \texttt{1905}).  
+%     }
+        \caption{ Subfigure (a) shows the \textit{transductive} setting.  Subfigure (b) demonstrates the \textit{semi-inductive} setting, where the timestamps (e.g., \texttt{2014-12-30}) in the test graph are strictly later than those observed during training.  
+Subfigure (c) illustrates the proposed \textit{fully-inductive} setting, where the test graph includes  unseen entities (e.g., \texttt{Mileva Marić}), relation names (e.g., \texttt{lives in}), and timestamps (e.g., \texttt{1905}).  
+    }
+    \label{fig:inference_example}
+\end{figure}
+
+%As existing TKG embedding models rely on the entity, relation vocabularies and used timestamps to train specific embeddings for prediction, they need to be retrained whenever a new TKG is introduced. This limitation hinders their generalization to real-world scenarios when new entities, relations, and timestamps emerge (Fig. \ref{fig:inference_example} c).
+%\osama{To overcome the generalization limitation in TKG models, we present \textbf{\ModelName{}}, a model with \underline{pos}itional \emph{(sinusoidal)} timestamp encodings that make it \underline{t}ime-aware and yield \underline{U}nified, \underline{l}earnable, and \underline{tra}nsferable inductive TKG representations, enabling universal transfer across knowledge graphs.}
+% To overcome the generalization limitation in TKG models, we present a fully inductive TKG learning framework, \textbf{\ModelName{}}, a model for \underline{pos}itional \underline{t}ime-aware, and \underline{t}ransferable inductive TKG representations. 
+However, existing temporal knowledge graph embedding methods operate in transductive or semi-inductive settings and suffer from limited transferability. In the transductive setting (Fig. \ref{fig:inference_example}a), entities, relations, and timestamps are shared between training and testing, while in the semi-inductive setting (Fig. \ref{fig:inference_example}b), test timestamps are unseen during training but entities and relations remain shared. As these models rely on dataset-specific entity, relation, and timestamp embeddings, they require retraining whenever a new temporal knowledge graph is introduced. This dependence on overlapping graph vocabularies limits generalization to real-world scenarios where new entities, relations, and timestamps emerge (Fig. \ref{fig:inference_example}c).
+
+To overcome the generalization limitation in TKG models, we present \textbf{\ModelName{}}, a model for \underline{f}ully \underline{i}nductive \underline{t}ime-aware, and \underline{t}ransferabl\underline{e} \underline{r}epresentation for TKGs.
+Specifically, we address two key challenges:
+1) Temporal discrepancies across TKGs and
+2) Temporal-aware structural information transfer across TKGs. 
+
+%However, existing temporal knowledge graph embedding methods operate in transductive or semi-inductive settings and suffer from limited transferability. In the transductive setting (Fig. \ref{fig:inference_example}a), entities, relations, and timestamps are shared between training and testing, while in the semi-inductive setting (Fig. \ref{fig:inference_example}b), test timestamps are unseen during training but entities and relations remain shared. As these models rely on dataset-specific entity, relation, and timestamp embeddings, they require retraining whenever a new temporal knowledge graph is introduced. This dependence on overlapping graph vocabularies limits generalization to real-world scenarios where new entities, relations, and timestamps emerge (Fig. \ref{fig:inference_example}c).
+
+% Starting with the first challenge, different TKGs utilize varying time units (e.g., minute/day/month) and cover diverse temporal spans (e.g., 1 month/100 years) \iffalse ranging from short to long periods with dense or sparse timestamp coverage \fi depending on the frequency of temporal facts. 
+% Existing TKG embedding models \citep{tcomplexlacroix2020tensor, tltcomplexzhang2022along} often rely on dataset-specific trained time embeddings, which limits their ability to transfer learned temporal information across TKGs with different granularities and time spans. \iffalse or densities\fi
+% To address this, we leverage the transferability of relative temporal ordering between connected facts along temporal paths. We organize a TKG as a sequence of temporal snapshots, where each snapshot contains all facts sharing the same timestamp. We focus on the relative ordering of quadruples in different snapshots, rather than the specific timestamp values, and encode this ordering using sinusoidal positional encodings as time embeddings. For example, in Figure \ref{fig:temporal_relation_transfer}, although the temporal facts %(South Korea, dialogue with, China, 18-06-01) and (China, negotiates, US, 18-06-06) in the left TKG, and (A. Einstein, marries, M. Maric, 1900) and (M. Maric, lives in, Bern, 1905) in the right TKG, 
+% in the two TKGs have different granularities, the relative temporal ordering between the connected facts is the same, as reflected in the relation graphs above($\text{(dialogue with} \xrightarrow{\Delta \text{=5 days} } \text{negotiates)}  \text{ vs }  (\text{marries} \xrightarrow{\Delta \text{=5 years}} \text{lives in)}$).
+% %For example, in Figure \ref{fig:temporal_relation_transfer}, although the temporal facts  and in two TKGs below have different timestamps, the relative temporal ordering difference between connected temporal facts is the same as shown in the relation graphs above ($\text{(South Korea, dialogue with, China)} \xrightarrow{\Delta \text{=5 days} } \text{(China, negotiates, US)}  \text{vs}  (\text{(A. Einstein, marries, M.Maric)} \xrightarrow{\Delta \text{=5 years}} \text{(M.Maric, lives in, Bern)}$). 
+% Therefore, this representation captures the temporal dependencies between facts which is invariant to the underlying time units or time spans and transferable to new domains, effectively bypassing the temporal discrepancies challenge. By integrating these relative temporal signals into the message passing process of relation encoder and quadruple encoder, the model can learn temporal patterns without relying on dataset-specific granularity or time span. 
+
+Starting with the first challenge, different temporal knowledge graphs (TKGs) employ varying time units (e.g., minutes, days, or years) and cover diverse temporal spans, depending on the frequency and duration of temporal facts. Existing TKG embedding models often rely on dataset-specific time embeddings \citep{tcomplexlacroix2020tensor,tltcomplexzhang2022along} or temporal structures\citep{li2021temporal,sun2021timetraveler}, which limits their ability to transfer learned temporal information across graphs with different granularities or time spans. To address this limitation, we exploit the transferability of relative temporal ordering between connected facts along temporal paths. We organize a TKG as a sequence of temporal snapshots, each containing facts that share the same timestamp, and encode the relative ordering between snapshots using sinusoidal positional encodings. As illustrated in Figure~\ref{fig:temporal_relation_transfer}, although the two TKGs differ in temporal granularity, the relative ordering between connected facts is preserved (e.g., $\text{dialogue with} \xrightarrow{\Delta=5\text{ days}} \text{negotiates}$ versus $\text{marries} \xrightarrow{\Delta=5\text{ years}} \text{lives in}$). 
+%By focusing on relative ordering rather than absolute timestamp values, this representation captures transferable temporal dependencies that are invariant to time units and spans.
+%Integrating these relative temporal signals into the message-passing process enables the model to learn temporal patterns without relying on dataset-specific time embeddings. While absolute temporal magnitudes can be informative in certain settings, most real-world TKG benchmarks adopt a single, consistent temporal granularity; moreover, relative temporal ordering is sufficient for capturing transferable temporal structure across domains, which is the primary focus of fully-inductive inference. 
+By emphasizing relative temporal ordering as a transferable temporal signal, the proposed embedding facilitates inductive generalization across temporal knowledge graphs with heterogeneous time spans and granularities. These relative temporal signals are subsequently integrated into the message-passing processes of the relation encoder and quadruple encoder, allowing the model to learn temporal patterns without relying on dataset-specific time embeddings or structures.
+
+To address the second challenge of temporal-aware structural information transfer, we introduce a query-dependent temporal-aware message passing mechanism on relation graphs and entity graphs, which are constructed from their interactions.
+% four core relation interaction types—head-head, head-tail, tail-head, and tail-tail—that are independent of dataset-specific relation names\citep{galkintowards,lee2023ingram} and introduce a temporal-aware message passing mechanism. By constructing entity and relation embeddings as functions conditioned on these intrinsic interactions, a pre-trained model can inductively generalize to any knowledge graph through the message-passing process, even when encountering unseen entities and relations. To incorporate temporal dynamics, \ModelName{} injects temporal positional embeddings into the message-passing process, enabling the resulting entity and relation representations to capture time-dependent patterns, as illustrated in Figure~\ref{fig:temporal_relation_transfer}. 
+Moreover, to differentiate between queries that share the same entities and relation names but occur at different times (e.g.,($s$, $p$, $o$, $\tau$) v.s. ($s$, $p$, $o$, $\tau'$)), \ModelName{} adopts a dual training strategy that separately learns local and global temporal structures\citep{chen2024local, pan2024hge}. Global training aggregates information across the entire training graph, capturing long-term temporal dependencies, while local training restricts updates to a fixed temporal window around each target query, focusing on short-term temporal patterns. By combining these two complementary signals, \ModelName{} effectively adapts to TKGs with diverse temporal dynamics and varying time spans.
+
+Unlike existing TKGE models, our model does not rely on any dataset-specific entity, relation, or time embeddings (dataset-specific vocabulary embedding) and can generalize to any new TKG. While this allows the pretrained model to perform fully-inductive inference across diverse TKGs, it also remains compatible with transductive and semi-inductive TKG link prediction tasks, providing flexibility across different task settings. 
+ The strong performance in transferability and cross‑domain generalization across diverse datasets underscores the effectiveness of our model in fully-inductive learning scenarios. Our contribution can be summarized as:
+ \begin{itemize}
+     \item We introduce \ModelName{}, the first structural model for fully-inductive inference on TKGs. %It enables fully-inductive link prediction across diff
+     %We introduce \ModelName{}, the first structural temporal knowledge graph embedding for fully-inductive link prediction on fully-inductive scenarios.
+     \item We conduct extensive experiments across 15 cross-dataset transfer inference scenarios, demonstrating that \ModelName{} achieves robust generalization across varying time spans, temporal granularities, domains, and task types.
+ \end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{figs/temporal_relation_transfer.pdf}
+    %\includegraphics[width=0.48\textwidth]{figs/temporal_relation_transfer.pdf}
+    \caption{
+   % Relative temporal quadruple representations generalize to both new relations and entities, times. Two entity graphs below shows quadruples from different domains. The upper relation graphs presents the interactions of relations, which presents four fundamental interactions (See \ref{sec:relation_learning}) and relative ordering of corresponding quadruples. As interactions and relative ordering are independent from any graph-specific vocabulary, their representations are transferrable. 
+    The bottom TKGs depict temporal knowledge graphs from different domains. The upper relation graphs show relative relation representations learned via fundamental interaction patterns (See Section \ref{sec:relation_learning}) and the relative temporal ordering between corresponding facts ($\Delta t$) (See Section \ref{sec:temporal_embedding}) which are transferrable across TKGs. More details are shown in Appendix \ref{sec:relative_representation}.
+    %Since both interaction types and relative time differences are independent of the specific vocabulary of each graph, the resulting representations can be transferred across domains. More details are shown in Section \ref{sec:relative_representation} in Appendix.
+    }
+    \label{fig:temporal_relation_transfer}
+\end{figure}
+
+\section{Task Formulation}
+
+%\steffen{Do not flip flop between the terms `time point' and `time stamp'. Use one of them consistently over the whole paper.}
+Let $V$ be a finite set of \emph{entities}, $R$ be a finite set of \emph{relation names}, and $\Tau = (\tau_i)_{i=1}^{|\Tau|}$ be a finite ordered set of \emph{timestamps}. 
+%closed time intervals where $\tau=[m,n] \in\Tau, \tau\subseteq \mathbb{R}$, with $m,n\in \tau, m\leq n$. 
+A \emph{temporal knowledge graph} is a quad $G = (V, R, \Tau, Q)$, where $Q\subseteq V\times R \times V \times \Tau$.
+%The elements of $Q$ are called \emph{temporal facts} in quadruple form.
+
+\newcommand{\GG}{{G}}
+\newcommand{\VV}{{V}}
+\newcommand{\RR}{{R}}
+\newcommand{\QQ}{\{Q\}}
+\newcommand{\Gtrain}{{G}_{\mathit{train}}}
+\newcommand{\Vtrain}{{V}_{\mathit{train}}}
+\newcommand{\Rtrain}{{R}_{\mathit{train}}}
+\newcommand{\Ttrain}{\Tau_{\mathit{train}}}
+\newcommand{\Qtrain}{{Q}_{\mathit{train}}}
+\newcommand{\Gobs}{{G}_{\textsc{o}}}
+\newcommand{\Vobs}{{V}_{\textsc{o}}}
+\newcommand{\Robs}{{R}_{\textsc{o}}}
+\newcommand{\Tobs}{\Tau_{\textsc{o}}}
+\newcommand{\Qobs}{{Q}_{\textsc{o}}}
+\newcommand{\Gvalid}{{G}_{\mathit{valid}}}
+\newcommand{\Vvalid}{{V}_{\mathit{valid}}}
+\newcommand{\Rvalid}{{R}_{\mathit{valid}}}
+\newcommand{\Tvalid}{\Tau_{\mathit{valid}}}
+\newcommand{\Qvalid}{{Q}_{\mathit{valid}}}
+\newcommand{\Gtest}{{G}_{\mathit{test}}}
+\newcommand{\Vtest}{{V}_{\mathit{test}}}
+\newcommand{\Rtest}{{R}_{\mathit{test}}}
+\newcommand{\Ttest}{\Tau_{\mathit{test}}}
+\newcommand{\Qtest}{{Q}_{\mathit{test}}}
+\newcommand{\Ginf}{{G}_{\mathit{inf}}}
+\newcommand{\Vinf}{{V}_{\mathit{inf}}}
+\newcommand{\Rinf}{{R}_{\mathit{inf}}}
+\newcommand{\Tinf}{\Tau_{\mathit{inf}}}
+\newcommand{\Qinf}{{Q}_{\mathit{inf}}}
+\newcommand{\txt}{\Sigma^*}
+\newcommand{\labl}{{l}}
+
+\textbf{Link Prediction.} 
+We aim at link prediction, the fundamental task for TKG reasoning which predicts missing entities of queries $(s, p, ?, \tau)$ or $(?, p, o, \tau)$. 
+%\daniel{Link prediction does not predict queries, but the answers to the queries.} 
+For this task, we assume: (i) one \emph{training graph} $\Gtrain=(\Vtrain,\Rtrain,\Ttrain,\Qtrain)$. (ii) one \emph{inference graph} $\Ginf=(\Vinf,\Rinf,\Tinf,\Qinf)$. We divide $\Qinf$ into three pairwise disjoint sets, such that $\Qinf=\Qobs \cup \Qvalid \cup \Qtest$. $\Gobs=(\Vobs,\Robs,\Tobs,\Qobs)$, $\Gvalid=(\Vvalid,\Rvalid,\Tvalid,\Qvalid)$, $\Gtest=(\Vtest,\Rtest,\Ttest,\Qtest)$ refers to the \emph{observed graph}, \emph{validation graph} and \emph{test graph}, respectively.
+
+At training time, we use $\Gtrain$ to train the model to predict $\Qtrain$. At inference, we use $\Qobs$ to compute the embeddings and tune hyperparameters based on the model's performance on $\Qvalid$. Finally, we test the model's performance on $\Qtest$. Figure~\ref{fig:set_relationship} summarizes these relationships.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  every node/.style={align=center},
+  box/.style={draw, rounded corners=2pt, thick, inner sep=3pt, minimum height=6mm},
+  traingraph/.style={box, fill=blue!10, minimum width=26mm},
+  infgraph/.style={box, fill=orange!10, minimum width=30mm},
+  obs/.style={box, fill=green!15, minimum width=14mm},
+  val/.style={box, fill=yellow!20, minimum width=14mm},
+  test/.style={box, fill=red!15, minimum width=14mm},
+]
+% Training graph
+\node[traingraph] (train) at (0,2) {$\Gtrain = (\Vtrain, \Rtrain, \Ttrain, \Qtrain)$\\ \emph{used for training}};
+
+% Inference graph umbrella
+\node[infgraph] (inf) at (0,0.8) {$\Ginf = (\Vinf, \Rinf, \Tinf, \Qinf)$\\ \emph{totally unseen at inference time}};
+
+% Three partitioned sub-graphs of Q_inf
+\node[obs]  (obs)   at (-2.3,-0.8) {$\Qobs$\\ \emph{observed}};
+\node[val]  (valid) at (0,-0.8)    {$\Qvalid$\\ \emph{tune HP}};
+\node[test] (test)  at (2.3,-0.8)  {$\Qtest$\\ \emph{evaluate}};
+
+% Union annotation
+\node[below=1mm of valid, font=\scriptsize] (partition) {$\Qinf = \Qobs \cup \Qvalid \cup \Qtest \;\; \text{(pairwise disjoint)}$};
+
+% Arrows from inf to the three subsets
+\draw[->, thick, gray] (inf.south) -- (obs.north);
+\draw[->, thick, gray] (inf.south) -- (valid.north);
+\draw[->, thick, gray] (inf.south) -- (test.north);
+
+% Disjointness arrow between train and inf
+\draw[-{Stealth[length=2.5mm]}, thick, red!70] ($(train.east) + (0.3,0)$)
+   to[out=0, in=0, looseness=2.8]
+   node[right, font=\scriptsize\itshape] {disjoint in $V, R, \Tau$}
+   ($(inf.east) + (0.3,0)$);
+
+% Message-passing annotation on Q_obs
+\node[above right=0mm and 0mm of obs, font=\scriptsize\itshape, blue!60!black] {msg.~passing uses only $\Qobs$};
+\end{tikzpicture}
+\caption{Set relationships among $\Gtrain$, $\Ginf$, $\Qobs$, $\Qvalid$, and $\Qtest$ in the fully-inductive setting. $\Gtrain$ and $\Ginf$ have disjoint entity, relation, and timestamp sets. At inference, $\Qinf$ is partitioned into pairwise disjoint $\Qobs$, $\Qvalid$, $\Qtest$. Message passing during inference uses only $\Qobs$; $\Qvalid$ answers are used only for hyperparameter selection, and $\Qtest$ answers only for final evaluation, preventing information leakage.}
+\label{fig:set_relationship}
+\end{figure}
+
+\textbf{Transductive Inference} 
+ %In this setting requires that all entities, relation names, and timestamps are known during the training process. The inference graph contains only known entities, relation names, and timestamps (see Fig. \ref{fig:inference_example}-a). 
+In this setting, we have $\Vtrain = \Vinf, \Rtrain=\Rinf$ and $\Ttrain=\Tinf$. 
+This implies that the entity set, relation name set, and timestamp set remain identical in the training and test processes (see Fig. \ref{fig:inference_example}-a).
+
+\textbf{Semi-Inductive Inference}
+%The temporal knowledge graph extrapolation task (also known as temporal knowledge graph forecasting or future link prediction) aims to predict temporal facts at unseen future timestamps. 
+In this setting, the entity and relation sets are shared between the training and test graphs: $\Vtrain = \Vinf, \Rtrain=\Rinf$. Similarly, times are shared between the training and the observed graphs: $\Tobs = \Ttrain$. However, this task enforces the constraint: $\forall \tau_i \in \Ttrain, \forall \tau_j \in \Tvalid, \forall \tau_k \in \Ttest, \tau_i < \tau_j < \tau_k$ (see Fig.\ref{fig:inference_example}-b).
+%This ensures that all timestamps in the validation set are strictly later than those in the training set, and all timestamps in the test set are strictly later than those in the validation set, thereby meeting the requirement for predicting future temporal facts. 
+It enables semi-inductive inference on future timestamps.
+%As in $\Tau_{\mathrm{train}} \cap \Tau_{\mathrm{\mathit{\mathit{inf}}}} = \emptyset $, this setting enables semi-inductive inference on future timestamps.
+
+%However, the two existing inference types do not support cross-dataset inductive inference, as the entity and relation sets remain shared across datasets.
+
+However, neither existing inference types support cross-dataset inductive inference, as the entities and relations remain shared across datasets.
+
+\textbf{Fully-Inductive Inference}
+%We propose a more challenging task: fully inductive temporal knowledge graph inference. In this setting, the test graph can have entirely novel entities, relation names, and timestamps that do not appear in the training graph.
+We propose the more challenging task of fully-inductive temporal knowledge graph inference, in which the inference graph contains entities, relation names, and timestamps that never appear in the training data (see Fig. \ref{fig:inference_example}-c).
+This formally means $\Vtrain \cap \Vinf = \emptyset, \Rtrain \cap \Rinf = \emptyset, \Ttrain \cap \Tinf = \emptyset$. 
+Unlike temporal extrapolation inference, this setting does not impose constraints on the sequence of timestamps between the training and inference graphs. In this setting, the pretrained model utilizes weights learned from the training graph to generate adaptive embeddings for the inference graph (with a totally new graph vocabulary).
+%Crucially, a genuine foundation model for temporal knowledge graphs must work in this fully inductive setting and achieve maximal transferability of temporal structural patterns. 
+\textbf{To our knowledge, no existing structural temporal knowledge graph learning model works entirely in a fully-inductive setting, which we aim to address.}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/model.pdf}
+    %\includesvg[width=\textwidth]{figs/model.svg}
+    \caption{
+ The overall architecture of \ModelName{}. The model first constructs a Global Relation Graph by treating relations as nodes and the four types of interactions of relations as edges. Temporal Embedding encodes timestamps' relative ordering in the TKG by sinusoidal functions(See Section \ref{sec:temporal_embedding}). The Relation Encoder learns global relation representations on the global relation graph through message-passing, which are then used in downstream quadruple encoding(See Section \ref{sec:relation_learning}). The Quadruple Encoder processes entity representations from both Global Entity Graphs and Local Entity Graphs (see Section \ref{sec:entity_learning}), generating Global and Local Quadruple Representations. Finally, these representations, along with temporal embeddings, are fused through an MLP to produce the final Prediction.
+    }
+    \label{fig:model_overview}
+\end{figure*}
+
+\section{Related Work}
+\subsection{Temporal Knowledge Graph Embedding}
+% \textbf{Transductive Models} TTransE \citep{leblay2018deriving} and TA-DistMult \citep{garcia-duran-etal-2018-learning} are among the earliest models to incorporate temporal information into score functions by treating time as an additional element. 
+% %TeRo \citep{xu2020tero} models the evolution of entity embeddings over time as a rotation in complex vector space. 
+% T(NT)ComplEx \citep{tcomplexlacroix2020tensor} formulates temporal knowledge graph completion as a fourth-order tensor completion problem using semantic matching. Later work TLT-KGE \citep{tltcomplexzhang2022along} extends it to quaternion space and exchanges information through quaternion operations. HGE \citep{pan2024hge} embeds temporal knowledge graphs into a product space of suitable manifolds and adopts an attention mechanism to capture the similarities of manifolds. This line of work lacks generalization to unseen TKGs.
+
+% \noindent \textbf{Temporal Extrapolation Models} Most existing models utilize graph neural network architectures with various updating strategies to predict future facts \citep{li2022complex,li2022tirgn,sun2021timetraveler,liang2023learn}. For improved explainability, TLogic \citep{liu2022tlogic} extracts temporal rules using temporal random walks, while xERTE \citep{han2020explainable} performs predictions based on explainable subgraphs.
+
+% Additionally, TPAR \citep{chen2024unified} is a model capable of handling both transductive and temporal extrapolation tasks. 
+% %It updates entity representations using Bellman-Ford-based recursive encoding on temporal paths. 
+% However, TPAR is unable to perform inductive inference where new entities, relations, and timestamps emerge.
+
+\textbf{Transductive Models} Early transductive temporal knowledge graph embedding models incorporate time as an additional component in the scoring function, including TTransE \citep{leblay2018deriving} and TA-DistMult \citep{garcia-duran-etal-2018-learning}. Later works such as T(NT)ComplEx \citep{tcomplexlacroix2020tensor}, TLT-KGE \citep{tltcomplexzhang2022along}, and HGE \citep{pan2024hge} extend tensor factorization and geometric embedding approaches to better capture temporal dependencies. These methods all compute scores of the form $f(\mathbf{e}_s, \mathbf{r}_p, \mathbf{e}_o, \mathbf{t}_\tau)$ by looking up every argument in ID-indexed embedding tables, so the scoring function is undefined when any of $V$, $R$, or $\Tau$ at inference time is disjoint from training. As a result, transductive TKGE methods are \emph{structurally} inapplicable under the fully-inductive setting this work targets---not merely worse performers---and they are not included as baselines in our fully-inductive experiments for this reason.
+
+\noindent \textbf{Temporal Extrapolation Models} Temporal extrapolation models typically adopt graph neural networks to predict future facts by modeling historical evolution patterns \citep{li2022complex,li2022tirgn,sun2021timetraveler,liang2023learn}. Rule-based and explainable models such as TLogic \citep{liu2022tlogic} and xERTE \citep{han2020explainable} further improve interpretability. Additionally, TPAR \citep{chen2024unified} supports both transductive and temporal extrapolation settings. While effective for interpolation or forecasting, these models assume shared entities and relations between training and test graphs and do not support cross-dataset inductive inference. 
+
+%Additionally, TPAR \citep{chen2024unified} supports both transductive and temporal extrapolation settings but cannot perform inductive inference when new entities, relations, and timestamps emerge.
+
+\subsection{Inductive Learning on Knowledge Graphs}
+
+\textbf{Structural Inductive Learning}
+Early inductive models, including NBFNet \citep{zhu2021neural}, GraIL \citep{teru2020inductive}, INDIGO \citep{liu2021indigo}, and Morse \citep{chen2022meta}, learn transferable relational patterns and can generalize to unseen entities. However, they require that relation vocabularies remain fixed across graphs. More recent methods, such as INGRAM \citep{lee2023ingram}, TARGI \citep{ding2025towards}, KG-ICL\citep{cui2024prompt} and ULTRA \citep{galkintowards} and TRIX\citep{zhangtrix}, introduce relation graphs that treat relations as nodes and model their interactions, enabling inductive generalization to unseen relations. Despite this progress, these approaches are designed for static knowledge graphs and do not model temporal information.
+
+\noindent\textbf{Textual Descriptions and LLMs}
+Recent work leverages textual descriptions and LLMs to enable zero-shot or inductive reasoning on temporal knowledge graphs \citep{lee2023temporal,ding2024zrllm,liao2024gentkg,luo2024chain,chen2023incorporating,xu2023pre}. While effective, these methods depend on external textual annotations, handcrafted prompts, or substantial computational resources. In contrast, our approach is purely \textit{structure-driven} and enables fully-inductive temporal reasoning without relying on textual information or dataset-specific vocabularies.
+
+
+
+% \subsection{Inductive Learning on KGs}
+% \textbf{Structural Inductive Learning} Early inductive models, such as NBFNet \citep{zhu2021neural}, Grail \citep{teru2020inductive}, INDIGO \citep{liu2021indigo}, and Morse \citep{chen2022meta}, learn relational patterns in knowledge graphs and can handle unseen entities. However, they require that the relations in the training and inference graphs remain the same. Later works, such as INGRAM \citep{lee2023ingram}, TARGI \citep{ding2025towards} and ULTRA \citep{galkintowards}, construct relation graphs where relations are treated as nodes and interactions between relations as edges. The entities are learned through similar interaction structures. This enables structural information sharing across training and inference graphs, allowing them to predict unseen entities and relations. However, none of these models can perform time-aware prediction on TKGs.
+
+% \noindent \textbf{Textual Descriptions and LLMs}
+% Recent models leverage Large Language Models (LLMs) to capture semantic information from relation or entity descriptions in Temporal Knowledge Graphs (TKGs) for predicting unseen entities or relations \citep{lee2023temporal,ding2024zrllm,liao2024gentkg,luo2024chain}. 
+% %SST-BERT \citep{chen2023incorporating}, ECOLA \citep{han2023ecola}, and PPT \citep{xu2023pre} utilize BERT-based architectures by pretraining on a TKG corpus, encoding additional textual information of facts, and converting link prediction into masked token prediction, respectively. ICL \citep{lee2023temporal} explores in-context learning of temporal facts within LLMs, while GenTKG \citep{liao2024gentkg} encodes temporal paths retrieved through logical rule-based methods in LLMs. zrLLM \citep{ding2024zrllm} first generates relation representations by inputting their textual descriptions into LLMs. 
+% These methods typically rely on significant computational resources, textual annotations of entities and relations, or handcrafted prompts tailored to specific datasets. In contrast, our method is purely \textit{structure-driven}: it learns directly from the topology of temporal knowledge graphs and does not require any textual annotations.
+
+\section{Methodology}
+
+To enable fully-inductive inference on TKGs, we propose the \ModelName{} model. The overall architecture of the model is illustrated in Figure~\ref{fig:model_overview}.
+
+\subsection{Temporal Embedding}
+\label{sec:temporal_embedding}
+While previous works have utilized universal structures in graphs, such as nodes or edges, as vocabularies for inductive learning on static (knowledge) graphs \citep{sun2025riemanngfm, wang2024gft}, temporal information differs fundamentally, as time is inherently sequential and cannot be represented effectively using discrete structural vocabularies.
+
+%To address this, we represent a temporal knowledge graph (TKG) as a sequence of TKG snapshots $G_i$, where timestamp index $i$ denotes the position of $G_i$ in the sequence. 
+To address this, we represent a temporal knowledge graph (TKG) as a sequence of TKG snapshots. Given a positive natural number $i$, with $i \leq |\Tau|$, the \emph{\(i\)-snapshot} of \(G\), denoted \(G_i\), is the subgraph of \(G\) that contains all temporal facts whose timestamp is the $i$-th element of $\Tau$. We write $\tau_i$ for the timestamp at snapshot $G_i$.
+As sinusoidal positional encodings have been shown to effectively capture sequential dependencies, we adopt a similar structure to encode temporal information in TKG sequences.
+
+Specifically, we utilize sine and cosine functions with different frequencies to encode the temporal information for $G_i$ with the same dimension size as the proposed model.
+% $\begin{aligned} P E_{(i, 2d)} & =\sin \left(p o s / 10000^{2 i / d_{\text {model }}}\right) \\ P E_{(p o s, 2 i+1)} & =\cos \left(p o s / 10000^{2 i / d_{\text {model }}}\right)\end{aligned}$
+\begin{align*}
+     &[\operatorname{TE}(i)]_{2n}= \sin(\omega_n i),
+    \qquad
+    [\operatorname{TE}(i)]_{2n+1}= \cos(\omega_n i),\\
+    & \omega_n \in \mathbb{R}, \quad 0\le  n<\tfrac{d_{\operatorname{PE}}}{2},
+\end{align*}
+
+where $n$ is the dimension index of the embedding. 
+$\omega_n$ can be trainable or set to 
+$\omega_n = \beta^{-2n/d_{\operatorname{PE}}}$
+where $d_{PE}$ is the embedding dimension size and $\beta$ is a fixed base constant that controls the range of wavelengths. 
+ We also denote representation of $\tau_i$ by $\operatorname{TE}_{\tau_i} = \operatorname{TE}(i)$ where $i$ is the timestamp index. In this way, each dimension of the positional encoding corresponds to a sinusoidal function, with wavelengths forming a geometric progression from $2\pi$ to $ 10000\cdot2\pi$. Unlike prior work in TKGs, we adopt this positional encoding scheme specifically to ensure temporal transferability.
+
+Crucially, $\mathrm{TE}$ is a function of the \emph{snapshot index} $i$, not of the underlying real-time duration a snapshot represents. Two consecutive snapshots in ICEWS14 correspond to two consecutive days, while two consecutive snapshots in GDELT correspond to two consecutive 15-minute intervals; both receive the same temporal embedding pair $(\mathrm{TE}(i), \mathrm{TE}(i{+}1))$. The transferable signal encoded by $\mathrm{TE}$ is therefore relative temporal \emph{ordering} across snapshots, not absolute elapsed time, which is what enables cross-dataset transfer without requiring aligned temporal granularities.
+ %To our knowledge, \textbf{no prior TKG model leverages this design to achieve time-invariant representations for fully-inductive inference}. 
+ To our knowledge, no existing temporal knowledge graph embedding model adopts sinusoidal positional encodings as a \emph{dataset-agnostic temporal representation} to support \emph{fully-inductive inference}. 
+ In contrast to learned time embeddings, our approach is dataset-agnostic, computationally efficient, and supports generalization across unseen timestamps. This encoding choice also aligns with recent findings that sinusoidal functions enable models to effectively learn relative position patterns in Transformer structures \citep{su2024roformer}, which is also critical for capturing the relative temporal dependencies between facts in TKGs.
+
+ \subsection{Relational Structure Learning}
+\label{sec:relation_learning}
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.45\textwidth]{figs/4_ultra_rel_interactions.png}
+%     \caption{
+% Illustration of the 4 types interactions between relations.
+%     }
+%     \label{fig:ultra_rel_interaction}
+% \end{figure}
+
+To enable the relational transferability across datasets, we adopt the relation encoding method by \citet{galkintowards} and constructs a relation-relation interaction graph $G_r=(R, H, O)$ for every TKG with four common types of interactions between relations: $H=\{h2h, h2t, t2h, t2t\}$, which means head-to-head, head-to-tail, tail-to-head, and tail-to-tail interactions. In $G_r$, the nodes are the relation names of $G$, and the edges are the interactions of these relations. For example, $(p_1, h2h, p_2)$ belongs to $O$ if there exist two temporal facts $(v_1,p_1,v_2, \tau_1)$ and $(v_1, p_2, v_3, \tau_2)$ in graph $G$ (the condition is existential; additional facts at other timestamps do not change the interaction).
+
+\paragraph{Temporal-aware message function (T-MSG).}
+Throughout the paper, $\operatorname{T\text{-}MSG}(\cdot)$ denotes a generic temporal-aware message function that injects the temporal embedding $\mathrm{TE}_{\tau_j}$ into the message passed from a neighbor. Formally, for a source representation $\mathbf{x}$, an edge representation $\mathbf{h}$, and a timestamp $\tau_j$,
+\begin{equation}
+\label{eq:tmsg_def}
+\operatorname{T\text{-}MSG}(\mathbf{x}, \mathbf{h}, \mathrm{TE}_{\tau_j}) \in \mathbb{R}^d.
+\end{equation}
+Several instantiations are possible, e.g., TTransE-style $\mathbf{x} + \mathbf{h} + \mathrm{TE}_{\tau_j}$ \citep{leblay2018deriving} or TComplEx-style $\langle \mathbf{h} \odot \mathrm{TE}_{\tau_j}, \mathbf{x} \rangle$ \citep{tcomplexlacroix2020tensor}. All of these retain the property that timestamps enter the message additively or multiplicatively through $\mathrm{TE}_{\tau_j}$, making the temporal signal accessible at every layer of message passing rather than only at the final scoring stage. Unless stated otherwise, we use the TComplEx instantiation; the choice of instantiation is studied as an ablation in Section~\ref{sec:result}.
+%\textit{Interactions of Relations Construction} part in Fig. \ref{fig:model_overview} illustrates these interactions.
+
+% \daniel{I would separate the following sentence from the above, because this is part of the paper proposal for temporal graphs, and what was defined above is something defined in the ULTRA method.}
+
+Given a temporal query $(s, p, ?, \tau)$ and a relation graph ${G}_r$, we then obtain $d$-dimensional relation representations $\mathbf{r}_q, q \in R$ via message-passing with neighboring relation nodes:
+
+\begin{align}
+\mathbf{r}_{q|p}^0 &= \mathbf{1}_{p=q} * \mathbf{1}^d, \quad q \in R  \\
+\mathbf{r}_{q|p}^{l+1} &= \operatorname{AGG} \Big(
+\operatorname{T\text{-}MSG}(\mathbf{r}_{w|p}^l, \mathbf{h}, \mathrm{TE}_{\tau_j}) \notag \\
+&\qquad\qquad \mid w \in N_h(p),\ h \in H,\ \tau_j \in \Tau_{wp}
+\Big),
+\label{eq:ultra-agg}
+\end{align}
+
+where $\mathbf{r}_{q|p}^{l+1}$ is the relation $q$ representation at layer $l{+}1$, $N_h(p)$ are the relation neighbors connected to $p$ by interaction type $h$, and $\Tau_{wp}$ is the set of timestamps at which an interaction of type $h$ between $w$ and $p$ is instantiated in $G$. $\operatorname{AGG}$ is a permutation-invariant aggregation (e.g., sum). $\operatorname{T\text{-}MSG}$ is the temporal-aware message function defined in Eq.~\ref{eq:tmsg_def}. The GNN architecture follows the Neural Bellman-Ford Network \citep{zhu2021neural}. Because the four interaction types are universal and independent of datasets, relational transferability is achieved by transferring the embeddings of these interactions.
+
+\subsection{Temporal-Aware Quadruple Learning}
+\label{sec:entity_learning}
+\parabold{Global Quadruple Representation}
+\label{sec:global_graph}
+We incorporate temporal information by integrating the temporal embedding into quadruple-level message passing. For a given temporal query $(s, p, ?, \tau_i)$, we first derive the $d$-dimensional entity representation $\mathbf{e}_{v|s}, v \in G$ on the entity graph conditioned on the temporal query with head entity $s$, following a similar approach as described in Section \ref{sec:relation_learning}: 
+% \begin{align}
+% \label{eq:tmsgglobal}
+% \mathbf{e}_{v|s}^0 &
+% = \mathbf{1}_{v=s} * \mathbf{r}_p, \quad v \in {G}, \\
+% \mathbf{e}_{v|s}^{l+1} &=  
+% \operatorname{AGG} \Big( 
+% \operatorname{T-MSG}(\mathbf{e}_{w}^l, \mathbf{r}_q, \sum{g^{l+1}(\operatorname{TE}_{\tau_j}})) \mid  w \in {N}_q(v), \, q \in R, \forall \tau_j : (e_w, q, v, \tau_j) \in G
+% \Big) ,
+% \end{align}
+
+\begin{align}
+\mathbf{e}_{v|s}^0 &= \mathbf{1}_{v=s} * \mathbf{r}_p, \quad v \in G,  \\[2pt]
+\label{eq:tmsgglobal}
+\mathbf{e}_{v|s}^{l+1} &= \operatorname{AGG}_{(e_w,q,v,\tau_j)\in G,\, w \in N_q(v),\, q \in R} \Big(\notag \\
+&\quad \operatorname{T\text{-}MSG}\big(\mathbf{e}_{w}^l, \mathbf{r}_q, g^{l+1}(\operatorname{TE}_{\tau_j})\big)
+\Big).
+\end{align}
+
+where $\mathbf{e}_{v|s}^{l+1}$ is the quadruple representation at the $(l+1)$-th layer. The aggregation ranges over every neighboring quadruple $(e_w, q, v, \tau_j)\in G$ in which $v$ appears as the tail, with neighbor entity $w \in N_q(v)$ and relation $q \in R$; a single $(w, q, v)$ neighbor instantiated at multiple timestamps contributes one summand per timestamp. $\operatorname{TE}_{\tau_j}$ denotes the temporal embedding corresponding to timestamp index $\tau_j$, $g^{l+1}(\cdot)$ is a per-layer linear projection, and $*$ denotes element-wise multiplication.
+$\operatorname{T\text{-}MSG}$ is the temporal-aware message function defined in Eq.~\ref{eq:tmsg_def}.
+%$\operatorname{T-MSG}$ is a temporal aggregation mechanism that incorporates the temporal embedding described in Section \ref{sec:temporal_embedding}, for which we employ $\mathbf{r}_{w|p}^l + \mathbf{h} + {TE}_{\tau_j}$ \citep{leblay2018deriving}, $\left\langle \mathbf{h} \odot {TE}_{\tau_j}, \mathbf{r}_{w|p}^l\right\rangle$ \citep{tcomplexlacroix2020tensor}. 
+The initial entity representation $e_{v|s}^{0}$ is determined by checking whether the entity node $v$ matches the query entity $s$. If so, it is initialized using the relation representation $\mathbf{r}_p$ in Section \ref{sec:relation_learning}. Since both relation representations in Section \ref{sec:relation_learning} and temporal representations in Section \ref{sec:temporal_embedding} are transferable, the learned entity embeddings also satisfy the transferability requirement.
+
+\parabold{Local Quadruple Representation}
+Relations in TKGs exhibit different change frequencies, ranging from static to rapidly evolving behaviors \citep{tcomplexlacroix2020tensor}. For example, the relation \textit{CapitalOf} tends to remain stable, whereas the relation \textit{Consult} is typically short-term. To effectively model these dynamic relations, which are more influenced by adjacent quadruples, we construct a local graph for a given temporal query $(s, p, ?, \tau_i) \in G_i$. 
+Specifically, we define the local graph as $G_{\text{local}} = \{G_{i-k}, \ldots, G_{i}, \ldots, G_{i+k}\} $, where $k$ is the local window size measured in \emph{snapshots}, not in absolute time units. For instance, $k=1$ on ICEWS14 spans three consecutive days while $k=1$ on GDELT spans three consecutive 15-minute intervals; both configurations probe local structural dynamics of the graph at the granularity provided by the dataset, without assuming any particular real-time duration. The local quadruple representation $\mathbf{e}_{v|s, \tau_i,\text{local}}$ is calculated as:
+% \begin{equation}
+% \begin{split}
+% &\mathbf{e}_{v|s, \tau_i,local}^0 
+% = \mathbf{1}_{v=s} * \mathbf{r}_p, \quad v \in {G_{local}}, \\
+% &\mathbf{e}_{v|s, \tau_i,local}^{l+1} =  
+% \operatorname{AGG} \Big( 
+% \operatorname{T-MSG}(\mathbf{e}_{w,\text{local}}^l, \mathbf{r}_q, g^{l+1}(TE_{\tau_j}) \mid  w \in {N}_q(v), \, q \in R, \, \forall \tau_j \in T \, (e_w, q, v, \tau_j) \in G_{\text{local}}
+% \Big).
+% \end{split}
+% \end{equation}
+
+\begin{align}
+\label{eq:tmsglocal_init}
+\mathbf{e}_{v|s,\tau_i,\text{local}}^0 &= \mathbf{1}_{v=s} * \mathbf{r}_p, \quad v \in G_{\text{local}},  \\[2pt]
+\label{eq:tmsglocal_update}
+\mathbf{e}_{v|s,\tau_i,\text{local}}^{l+1} &= \operatorname{AGG} \Big(
+\operatorname{T\text{-}MSG}\big(\mathbf{e}_{w,\text{local}}^l, \mathbf{r}_q, g^{l+1}(\operatorname{TE}_{\tau_j})\big) \ \Big| \notag \\
+&\quad (e_w, q, v, \tau_j) \in G_{\text{local}},\ w \in N_q(v), \notag\\
+& \ q \in R,\ \tau_j \in T
+\Big). 
+\end{align}
+
+Here, we reuse the message-passing structure from Equation \ref{eq:tmsgglobal} to minimize the parameters while maintaining consistency in the model architecture.
+
+\parabold{Prediction} Given a temporal query $(s, p, ?, \tau_i)$ and a tail candidate $o_{cand}$, the final score is:
+\begin{equation}
+\begin{split}
+    &V_{s,p,o_{cand}} = \alpha \, \mathbf{e}_{o_{cand} |s, \tau_i,local} + (1-\alpha) \, \mathbf{e}_{o_{cand}|s}, \\
+    &S(s, p, o_{cand},\tau_i) = f_\theta\bigl(V_{s,p,o_{cand}},\,\mathrm{TE}_{\tau_i}\bigr),
+    %f_\theta(concat(e_o, e_{o,local}, TE_{\tau}))
+    \label{eq:scorefunctionequation}
+\end{split}
+\end{equation}
+where $V_{s,p,o_{cand}}$ is the time-aware triple representation (from message passing), $f_\theta$(.) is a multilayer perceptron with parameters $\theta$, and $\alpha$ is a hyperparameter, providing a tradeoff between local and global information.
+
+\parabold{Training Objective.} The model is trained with negative sampling and binary cross-entropy on the time-aware filtered ranking. For each observed positive quadruple $(s, p, o, \tau)\in \Qtrain$, we sample a set $\mathcal{N}$ of corrupted tail (or head) entities $o'$ and minimize
+\begin{equation}
+\label{eq:loss}
+\begin{aligned}
+\mathcal{L} &= -\log\sigma\bigl(S(s, p, o, \tau)\bigr) \\
+&\qquad - \sum_{o'\in\mathcal{N}} \log\sigma\bigl(-S(s, p, o', \tau)\bigr),
+\end{aligned}
+\end{equation}
+where $\sigma(\cdot)$ is the sigmoid function. The same objective is used for head-prediction queries by corrupting $s$ instead of $o$.
+
+\subsection{Inference Procedure}
+\label{sec:inference_procedure}
+At inference time, the trained \ModelName{} is applied to a new $\Ginf$ whose entities, relations, and timestamps are disjoint from those of $\Gtrain$. Algorithm~\ref{alg:inference} summarizes the procedure. Representations are computed through message passing restricted to the observed subgraph $\Gobs$; neither $\Qvalid$ nor $\Qtest$ are used in graph construction, which prevents information leakage. Model parameters are frozen, so embeddings for all unseen vocabulary elements (entities, relations, timestamps) are produced dynamically by the message-passing computation rather than looked up in ID-indexed tables.
+
+\begin{algorithm}[t]
+\caption{Fully-inductive inference with \ModelName{}}
+\label{alg:inference}
+\begin{algorithmic}[1]
+\REQUIRE Frozen model parameters $\theta$; inference graph $\Ginf$ partitioned as $\Qinf = \Qobs \cup \Qvalid \cup \Qtest$
+\ENSURE  Predicted rank for every query in $\Qtest$
+\STATE $\Gobs \leftarrow (\Vobs, \Robs, \Tobs, \Qobs)$ \hfill {\scriptsize // observed-only graph}
+\STATE Build relation interaction graph $G_r$ from $\Gobs$ \hfill (Sec.~\ref{sec:relation_learning})
+\FOR{each query $(s, p, ?, \tau_i) \in \Qtest$}
+  \STATE Compute relation representations $\{\mathbf{r}_q\}_{q \in \Robs}$ on $G_r$ with $p$ as query relation
+  \STATE Global entity representation $\mathbf{e}^{(L)}_{v|s}$ over $\Gobs$ \hfill (Eq.~\ref{eq:tmsgglobal})
+  \STATE Construct local window $G_{\text{local}} = \{G_{i-k}, \ldots, G_{i+k}\} \subseteq \Gobs$
+  \STATE Local entity representation $\mathbf{e}^{(L)}_{v|s,\tau_i,\text{local}}$ over $G_{\text{local}}$ \hfill (Eq.~\ref{eq:tmsglocal_update})
+  \STATE Score all candidates via Eq.~\ref{eq:scorefunctionequation}; rank under time-aware filtering
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Modeling Temporal Patterns}
+We present a theoretical analysis corresponding to our model's ability in modeling \textbf{Temporal Transferability}, diverse \textbf{Temporal Periodicities} and various \textbf{Temporal Frequencies} in Appendix \ref{sec:theoretical_analysis}.
+
+\subsection{Differences from ULTRA}
+\label{sec:diff_ultra}
+While \ModelName{} reuses the relation interaction graph $G_r$ with four universal interaction types $\{h2h, h2t, t2h, t2t\}$ introduced by ULTRA~\citep{galkintowards}, the temporal extension introduces several structural components that are absent from ULTRA and are jointly responsible for fully-inductive temporal transfer. Table~\ref{tbl:diff_ultra} summarizes these differences.
+
+\begin{table}[t]
+\centering
+\caption{Architectural differences between ULTRA (static) and \ModelName{} (temporal, fully-inductive).}
+\label{tbl:diff_ultra}
+\begin{adjustbox}{width=0.49\textwidth}
+\begin{tabular}{lll}
+\toprule
+\textbf{Component} & \textbf{ULTRA} & \textbf{\ModelName{}} \\
+\midrule
+Relation graph $G_r$ & 4-interaction & 4-interaction (reused) \\
+Temporal signal & none & sinusoidal TE, dataset-agnostic \\
+Relation message fn. & static MSG & TE-aware T-MSG (Eq.~\ref{eq:tmsg_def}) \\
+Entity message fn. & static MSG & TE-aware T-MSG (Eq.~\ref{eq:tmsgglobal}) \\
+Query context & global only & dual (global + local window) \\
+Scoring input & $(\mathbf{e}, \mathbf{r}, \mathbf{e})$ & $(\mathbf{e}, \mathbf{r}, \mathbf{e}, \mathrm{TE}_\tau)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The sinusoidal TE (Section~\ref{sec:temporal_embedding}) provides a dataset-agnostic temporal representation whose pairwise distance depends only on relative time difference (Appendix~\ref{sec:theoretical_analysis}), enabling transfer across TKGs with different granularities. The temporal-aware T-MSG injects this signal into both the relation-graph and entity-graph message passing, rather than concatenating time only at the final score. The dual local/global formulation (Section~\ref{sec:entity_learning}) separately captures short-term concurrent events and long-term structural dependencies. Table~\ref{tbl:Ablation_Study} shows that removing the temporal components reduces \ModelName{} to T-ULTRA and produces a $31.8$ MRR drop in fully-inductive transfer, confirming that these components are jointly responsible for the observed gains.
+
+\section{Experimental Setup}
+\label{sec:experiment_setup}
+\parabold{Datasets}
+%To evaluate the effectiveness of the proposed model on the fully-inductive inference task, 
+We conduct link prediction experiments on six widely-used TKG benchmarks: %ICEWS14~\citep{garcia-duran-etal-2018-learning}, ICEWS05-15~\citep{garcia-duran-etal-2018-learning}, GDELT~\citep{trivedi2017know}, ICEWS18~\citep{jin2020recurrent}, YAGO~\citep{jin2020recurrent}, and WIKI\citep{leblay2018deriving}. 
+ICEWS14 and ICEWS05-15 \citep{garcia-duran-etal-2018-learning}, GDELT \citep{trivedi2017know}, ICEWS18 and YAGO \citep{jin2020recurrent}, and WIKI \citep{leblay2018deriving}. Dataset splits are reported in Appendix Table~\ref{table:dataset}. These datasets cover a diverse range of domains and temporal characteristics:
+
+% \begin{enumerate}
+%     \item \textbf{Inference Type:} ICEWS14, ICEWS05-15, and GDELT were designed for transductive (temporal interpolation) inference, while ICEWS18, YAGO and WIKI for semi-inductive (temporal extrapolation) tasks.    
+%     \item \textbf{Domain Coverage:} ICEWS14, ICEWS05-15, and ICEWS18 are subsets of the Integrated Crisis Early Warning System ~\citep{lautenschlager2015icews}, consisting of news event data. GDELT is a large-scale graph focused on capturing human behavior events. YAGO and WIKI are derived from commonsense facts.
+    
+%     \item \textbf{Temporal Granularity:} ICEWS14, ICEWS05-15, and ICEWS18 use daily timestamps. GDELT provides fine-grained 15-minute intervals, while YAGO and WIKI use yearly granularity.
+    
+%     \item \textbf{Time Span:} ICEWS14 and GDELT, ICEWS18 cover only 1 year, while ICEWS05-15 spans 11 years. Besides, YAGO and WIKI span a long range around 200 years.
+% \end{enumerate}
+
+\begin{description}[leftmargin=0pt,itemsep=0pt,parsep=0pt]
+\item[\textit{Inference Type:}]
+ICEWS14, ICEWS05-15, and GDELT are used for transductive (temporal interpolation) tasks, while ICEWS18, YAGO and WIKI for semi-inductive (temporal extrapolation) tasks.
+\item[\textit{Domain Coverage:}]
+ICEWS14, ICEWS05-15, and ICEWS18 are subsets of the Integrated Crisis Early Warning System~\citep{lautenschlager2015icews}, consisting of news event data. GDELT is a large-scale graph focused on capturing human behavior events. YAGO and WIKI are derived from commonsense.
+\item[\textit{Temporal Granularity:}]
+ICEWS14, ICEWS05-15, and ICEWS18 use daily timestamps. GDELT provides fine-grained 15-minute intervals, while YAGO and WIKI use yearly granularity.
+\item[\textit{Time Span:}]
+ICEWS14 and GDELT, ICEWS18 cover only 1 year, while ICEWS05-15 spans 11 years. Besides, YAGO and WIKI span a long range around 200 years.
+\end{description}
+% To assess the model’s fully-inductive inference capabilities, we perform cross-dataset evaluations, where the model is trained on one dataset and evaluated on another without fine-tuning, ensuring no overlap in entities, relations, or timestamps. 
+
+\parabold{Baselines} As no existing structural TKGE model supports fully-inductive inference, we construct T-INGRAM and T-ULTRA as representative baselines, derived from INGRAM~\citep{lee2023ingram} and ULTRA~\citep{galkintowards}. We select these two because they represent the two foundational paradigms of fully-inductive structural knowledge graph reasoning: INGRAM introduced the idea of treating relations as nodes in a relation graph, and ULTRA introduced the four-interaction universal relation graph with NBFNet-style message passing. Most subsequent fully-inductive structural models extend one of these two paradigms, so adapting them to the temporal setting yields the most transparent baselines for our setting. We extend both to temporal knowledge graphs following the time-aware filtering strategy of \citep{tcomplexlacroix2020tensor}. For T-ULTRA, we also extend it with the dual training strategy used by \ModelName{}.
+To show that our architectural choices do not sacrifice performance in settings where transductive TKGE methods \emph{are} applicable, we additionally compare \ModelName{} against T(NT)ComplEX \citep{tcomplexlacroix2020tensor}, TLT-KGE \citep{tltcomplexzhang2022along}, and HGE \cite{pan2024hge} in the transductive setting (Table~\ref{tbl:transductive_comparison} in Section~\ref{sec:result}). These methods rely on ID-indexed embedding tables for entities, relations, and timestamps, and therefore cannot operate under the fully-inductive setting where all three vocabularies are disjoint between training and inference.
+
+%and facilitate broader comparisons.  We also compare \ModelName{} with transductive models T(NT)ComplEX \citep{tcomplexlacroix2020tensor}, TLT-KGE \citep{tltcomplexzhang2022along}, HGE \cite{pan2024hge}, in the same setting in the appendix Table \ref{tbl:pretraining_results}, for completeness. 
+
+%We also include transductive inference comparison between \ModelName{} with transductive models T(NT)ComplEX \citep{tcomplexlacroix2020tensor}, TLT-KGE \citep{tltcomplexzhang2022along}, HGE \cite{pan2024hge} in Appendix solely as contextual benchmarks, rather than as fair comparisons, to illustrate how \ModelName{} performs relative to established methods under their intended settings.
+%to learn quadruple representations on both local entity graphs and global entity graphs.}In this way, the short-term temporal information is encoded by local entity graph to T-ULTRA.  
+%We also compare with two LLM-based temporal reasoning models, ICL \citep{lee2023temporal} and GenTKG \citep{liao2024gentkg}, which are designed specifically for the temporal extrapolation task. In contrast, \ModelName{} supports both temporal extrapolation and interpolation tasks, enabling broader generalization\footnote{Since ICL and GenTKG are limited to extrapolation task, we report their results only on temporal extrapolation datasets to ensure a task-aligned comparison. We do not choose SST-BERT, ECOLA, PPT and zrLLM as they utilize textual representation. }.
+%Semi-inductive and extrapolation-based models are not directly comparable in the fully-inductive setting, as they assume partial overlap of entities or relations between training and test graphs. Transductive models make even stronger assumptions, but their performance under supervised transductive evaluation provides a well-defined reference point. We therefore include transductive results in the appendix solely as contextual benchmarks, rather than as fair comparisons, to illustrate how \ModelName{} performs relative to established methods under their intended settings.
+
+
+\parabold{Evaluation Metrics} We evaluate on the link prediction task using Mean Reciprocal Rank (MRR) and Hits@1/10 under the \emph{time-aware filtered} setting~\citep{goel2020diachronic}. For a test quadruple $(s, p, o, \tau)$, we form candidates by replacing $o$ with every $\bar{o} \in V$ (and symmetrically for head-prediction queries). Let $\mathrm{rank}(o)$ be the rank of the ground-truth entity among candidates sorted by score in descending order, after \emph{time-aware filtering}: before computing the rank we remove every candidate $(s, p, \bar{o}, \tau)$ such that $(s, p, \bar{o}, \tau) \in Q$ holds in the graph at the same timestamp $\tau$. Candidates that are true at \emph{other} timestamps are retained, in contrast to non-time-aware filtering which would remove them. $\text{MRR} = \frac{1}{|\Qtest|}\sum_{q\in \Qtest} \frac{1}{\mathrm{rank}(q)}$ and $\text{Hits@}K = \frac{1}{|\Qtest|}\sum_{q\in \Qtest} \mathbf{1}[\mathrm{rank}(q)\le K]$. All baselines are evaluated with identical time-aware filtering to ensure a fair comparison. Full hyperparameters and implementation details are provided in Appendix~\ref{sec:parameter}.
+% We adopt link prediction task to evaluate our proposed model. 
+% During the test step, we follow the procedure of \citep{xu2020tero} to generate candidate quadruples. From a test quadruple $(s,p,o, \tau)$, we replace $s$ with all $\bar{s} \in V$ and $o$ with all $\bar{o} \in V$ to get candidate answer quadruples $(s,p,\bar{o}, \tau)$ and $ (\bar{s},p,o, \tau)$ to queries $(s,p,?,\tau)$ and $(?, p,o,\tau)$.  
+% %If $\tau$ is a time interval $[m,n]$, we sample a time point (appearing in the dataset) uniformly at random, in the range $[m,n]$ as \cite{lacroix2019tensor}. When $m$ or $n$ is empty, we set it as the first or last time point of the dataset. 
+% For each query, all candidate answer quadruples will be ranked by their scores using a time-aware filtering strategy \citep{goel2020diachronic}. We evaluate our models with three metrics: Mean Reciprocal Rank (MRR), the mean of the reciprocals of predicted ranks of correct quadruples, and Hits@(1/10), the percentage of ranks not higher than 1/10. For all experiments, the higher the better. %For ICEWS18 and YAGO, we perform the single-step prediction as mentioned in \citep{gastinger2023comparing}. 
+% We provide the hyperparameters and training details in Section \ref{sec:parameter} in the Appendix.
+
+\begin{table*}[t!]
+\centering
+\caption{Fully-inductive link prediction results. Each block shows training on one dataset and testing on the remaining \textit{without fine-tuning}. Best results are in \textbf{bold}.}
+\label{tbl:LinkPredictionResults}
+\begin{minipage}{\textwidth}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lccccccccccccccc||ccc}
+\toprule
+\multicolumn{19}{c}{\textbf{Trained on ICEWS14}} \\
+\midrule
+\multirow{2}{*}{Model} 
+& \multicolumn{3}{c}{\textbf{To ICEWS05-15}} 
+& \multicolumn{3}{c}{\textbf{To GDELT}} 
+& \multicolumn{3}{c}{\textbf{To ICEWS18}} 
+& \multicolumn{3}{c}{\textbf{To YAGO}} 
+& \multicolumn{3}{c}{\textbf{To WIKI}} 
+& \multicolumn{3}{c}{\textbf{Total Avg}}\\
+& MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10\\
+\midrule
+T-INGRAM      & 6.3  & 1.3  & 16.3 & 7.7  & 3.0  & 15.9 & 10.3 & 7.0  & 13.4 & 17.5 & 13.2 & 25.6 & 1.7 & 0.4 & 4.2 & 8.7 & 5.0 & 15.1 \\
+T-ULTRA       & \underline{11.1} & \underline{12.0} & \underline{15.0} & \underline{17.0} & \underline{10.0} & \underline{30.0} & \underline{18.8} & \underline{9.5} & \underline{43.4} & \underline{63.7} & \underline{50.0} & \underline{86.5} & \underline{42.4} & \underline{29.2} & \underline{67.6} & \underline{30.6} & \underline{22.1} & \underline{48.5}\\
+\midrule
+%\textbf{\ModelName{}} & \textbf{42.9} & \textbf{35.3} & \textbf{55.3} & \textbf{26.1} & \textbf{17.2} & \textbf{43.8} & \textbf{25.0} & \textbf{14.2} & \textbf{47.3} & \textbf{87.9} & \textbf{83.9} & \textbf{93.2} & \textbf{71.3} & \textbf{67.1} & \textbf{78.4} & \textbf{45.5} & \textbf{37.7} & \textbf{59.9}\\
+\textbf{\ModelName{}} & \textbf{42.9} & \textbf{35.3} & \textbf{55.3} & \textbf{26.1} & \textbf{17.2} & \textbf{43.8} & \textbf{23.0} & \textbf{12.2} & \textbf{45.3} & \textbf{65.2} & \textbf{52.5} & \textbf{87.4} & \textbf{51.5} & \textbf{39.4} & \textbf{72.0} & \textbf{41.7} & \textbf{31.3} & \textbf{60.8}\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}
+%\end{table*}
+
+%\vspace{-0.5em}
+
+%\begin{table*}
+\centering
+\begin{minipage}{\textwidth}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lccccccccccccccc||ccc}
+\toprule
+\multicolumn{19}{c}{\textbf{Trained on ICEWS05-15}} \\
+\midrule
+\multirow{2}{*}{Model} 
+& \multicolumn{3}{c}{\textbf{To ICEWS14}} 
+& \multicolumn{3}{c}{\textbf{To GDELT}} 
+& \multicolumn{3}{c}{\textbf{To ICEWS18}} 
+& \multicolumn{3}{c}{\textbf{To YAGO}}
+& \multicolumn{3}{c}{\textbf{To WIKI}}
+& \multicolumn{3}{c}{\textbf{Total Avg}}\\
+& MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 \\
+\midrule
+T-INGRAM      & 11.1 & 3.8  & 27.8 & 3.8  & 1.0  & 7.1  & 6.2  & 2.0  & 15.3 & 12.4 & 7.6  & 21.2 & 6.3 & 4.1 & 10.5 & 8.4 & 3.6 & 17.9 \\
+T-ULTRA       & \underline{46.5} & \underline{34.3} & \underline{70.4} & \underline{17.9} & \textbf{10.2} & \underline{32.4} & \underline{14.5} & \underline{8.3}  & \textbf{32.1} & \underline{61.2} & \underline{46.6} & \textbf{90.9} & \underline{40.2} & \underline{27.4} & \underline{64.8} & \underline{36.1} & \underline{25.4} & \underline{58.1} \\
+\midrule
+\textbf{\ModelName{}} & \textbf{51.5} & \textbf{41.5} & \textbf{70.6} & \textbf{18.9} & \textbf{10.2} & \textbf{36.7} & \textbf{15.8} & \textbf{8.7}  & \underline{29.7} & \textbf{62.2} & \textbf{49.0} & \underline{86.5} & \textbf{50.0} & \textbf{37.8} & \textbf{71.0} & \textbf{39.7} & \textbf{29.4} & \textbf{58.9} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}
+
+%\end{table*}
+
+%\vspace{-0.5em}
+
+%\begin{table*}
+\centering
+\begin{minipage}{\textwidth}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{lccccccccccccccc||ccc}
+\toprule
+\multicolumn{19}{c}{\textbf{Trained on GDELT}} \\
+\midrule
+\multirow{2}{*}{Model} 
+& \multicolumn{3}{c}{\textbf{To ICEWS14}} 
+& \multicolumn{3}{c}{\textbf{To ICEWS05-15}} 
+& \multicolumn{3}{c}{\textbf{To ICEWS18}} 
+& \multicolumn{3}{c}{\textbf{To YAGO}} 
+& \multicolumn{3}{c}{\textbf{To WIKI}} 
+& \multicolumn{3}{c}{\textbf{Total Avg}}\\
+& MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 & MRR & H@1 & H@10 \\
+\midrule
+T-INGRAM      & 8.6  & 2.9  & 20.7 & 5.8  & 1.2  & 14.4 & 5.0  & 2.3  & 9.3  & 7.4  & 3.3  & 15.0 & 5.3 & 3.9 & 7.3 & 6.7 & 2.4 & 14.9 \\
+T-ULTRA       & \underline{33.6} & \underline{24.5} & \underline{50.7} & \underline{38.3} & \underline{26.8} & \underline{60.5} & \underline{14.4} & \underline{8.6} & \underline{31.8} & \underline{48.5} & \underline{40.1} & \underline{63.2} & \underline{36.5} & \underline{27.2} & \underline{61.2} & \underline{34.3} & \underline{25.4} & \underline{53.5} \\
+\midrule
+\textbf{\ModelName{}} & \textbf{43.7} & \textbf{32.4} & \textbf{65.7} & \textbf{45.5} & \textbf{33.1} & \textbf{70.0} & \textbf{20.2} & \textbf{10.2} & \textbf{40.4} & \textbf{63.3} & \textbf{50.2} & \textbf{76.8} & \textbf{50.7} & \textbf{38.8} & \textbf{70.7} & \textbf{44.7} & \textbf{33.0} & \textbf{64.7} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{minipage}
+\end{table*}
+
+\section{Experimental Result}
+\label{sec:result}
+In \ModelName{}, we aim to support fully-inductive inference across various TKG datasets and tasks. To further investigate its impact, we aim to answer the following questions: \textbf{RQ1:} Can \ModelName{} generalize well across TKGs?
+\textbf{RQ2:} Does the proposed Temporal Embedding effectively capture temporal structural patterns? \textbf{RQ3:} Which components are essential for enabling effective representation transfer across TKGs?
+%RQ3:   Will different \textbf{T-MSG} ? 
+
+%\subsection{Fully-Inductive Inference Results}
+\parabold{RQ1:Generalization Ability of \ModelName{}}
+To answer \textbf{RQ1}, we evaluate \ModelName{}’s fully-inductive inference performance via cross-dataset transfer, where the model is trained on one dataset and evaluated on another without fine-tuning, ensuring no overlap in entities, relations, or timestamps.\footnote{All reported cross-dataset transfer numbers are produced by applying a fixed pretrained checkpoint to the target dataset with frozen parameters and no stochastic components at inference. Under this protocol, zero-shot evaluation is deterministic, so running multiple inference seeds reproduces identical numbers; we therefore report single-run results.} As shown in Table~\ref{tbl:LinkPredictionResults}, \ModelName{} consistently outperforms baselines across multiple evaluation metrics, demonstrating its strong fully-inductive learning capability.
+%From the result, 
+We have the following observations: 
+
+\newtcolorbox[auto counter,crefname={Takeaway}{Takeaways}]%
+  {takeawaybox}[2][]{
+    %colframe=petroil2,
+    %colback=lacamlilac!4!white,
+    %fonttitle=\bfseries\small,
+    %fontupper=\small,
+    % tighten interior
+    boxsep=1pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt,
+    % reduce space before/after box
+    before skip=4pt, after skip=4pt,
+    % title attachment
+    enhanced,
+    %attach boxed title to top left={yshift=-1pt,xshift=2pt},
+    sharp corners,
+    %title=Takeaway~\thetcbcounter: #2,
+    % allow user overrides
+    #1
+  }
+ 
+%usage example
+\begin{takeawaybox}[label={takeaway:temporal_granularity}]
+ 
+\textbf{Takeaway 1.}
+   \ModelName{} generalizes well to datasets with varying \textbf{temporal granularities} and \textbf{spans}.
+\end{takeawaybox}
+
+The experimental datasets span approximately four orders of magnitude in temporal granularity, from 15-minute intervals (GDELT) through daily snapshots (ICEWS14, ICEWS05-15, ICEWS18) to yearly snapshots (YAGO, WIKI). Their temporal spans range from one month (GDELT) to 189 years (YAGO). Despite these large discrepancies, \ModelName{} transfers cleanly between datasets with very different temporal characteristics. For example, trained on ICEWS14 (daily) and evaluated zero-shot on GDELT (15-min) and YAGO (yearly), it achieves MRR 26.1 and 65.2 respectively, substantially above both T-ULTRA (17.0, 63.7) and T-INGRAM (7.7, 17.5). This directly tests the claim that our sinusoidal temporal embedding, which depends on snapshot index rather than absolute duration, provides a dataset-agnostic temporal signal: the same trained model produces useful embeddings whether consecutive snapshots are minutes, days, or years apart. Furthermore, the performance gap between \ModelName{} and T-ULTRA is more pronounced when trained on ICEWS14 compared to ICEWS05-15, suggesting the sequential temporal embedding is particularly beneficial for smaller datasets where relational structure alone is insufficient.
+
+\begin{takeawaybox}[label={takeaway:temporal_domain}]
+ 
+\textbf{Takeaway 2.}
+   \ModelName{} generalizes well across datasets from \textbf{different domains} and \textbf{densities}.
+\end{takeawaybox}
+
+The experimental datasets cover a wide range of domains, from encyclopedic knowledge in YAGO to diplomatic event data in ICEWS. \ModelName{} achieves strong performance even when trained on one domain and evaluated on another (see ``Trained on ICEWS14 to YAGO''), demonstrating effective cross-domain generalization. This indicates that the learned representations capture domain-agnostic structural patterns that transfer across heterogeneous temporal knowledge graphs. Moreover, the datasets also vary in density: GDELT has more frequent events per timestamp, while ICEWS14 is relatively sparse. \ModelName{} demonstrates its robustness in event densities as shown in ``Trained on ICEWS14 to GDELT''.
+
+\begin{takeawaybox}[label={takeaway:task}]
+ 
+\textbf{Takeaway 3.}
+   \ModelName{} generalizes well to both \textbf{temporal knowledge graph interpolation} and \textbf{extrapolation} tasks.
+\end{takeawaybox}
+
+%3) \ModelName{} generalizes well to both \textbf{temporal knowledge graph interpolation} and \textbf{extrapolation} tasks. 
+\ModelName{} achieves strong results when trained on the interpolation task setting and tested on the extrapolation settings (see ``Trained on ICEWS14 to ICEWS18''). We further observe that the performance gap between T-ULTRA and \ModelName{} is relatively small when trained on ICEWS14 or ICEWS-0515 and evaluated on YAGO. Notably, over 90\% of test queries in YAGO follow a \textit{Strict Recurrency} pattern, where \textit{the same query appears in the immediately preceding snapshot} \citep{gastinger2024history}. As we also extend T-ULTRA with a dual-strategy, the local entity graph alone captures sufficient temporal signals, thereby reducing the effectiveness of temporal embedding. 
+
+However, when trained on GDELT and tested on YAGO, the performance gap becomes much more evident. Only 2.2\% of test queries in GDELT follow \textit{Strict Recurrency} pattern, compared to around 10\% in ICEWS14. This low \textit{Strict Recurrency} pattern distribution limits the learning on the local entity graph and transferability from GDELT to YAGO. Therefore, temporal embeddings in \ModelName{} become essential to transfer the \textit{Strict Recurrency} pattern from GDELT to YAGO. This highlights the importance of temporal embeddings for Temporal Transferability across TKGs by modeling relative temporal ordering. A similar performance trend is observed when testing on WIKI. However, the performance gap between T-ULTRA and \ModelName{} is larger, as WIKI contains a lower proportion of \textit{Strict Recurrency} queries
+%\footnote{We do not report results on temporal extrapolation datasets because their predictions rely heavily on the \textit{Strict Recurrency} pattern. In contrast, interpolation datasets do not heavily depend on this pattern for prediction.}. 
+\footnote{For temporal extrapolation benchmarks, we report only zero-shot test result. Pretraining with extrapolation supervision is dominated by Strict Recurrency pattern, whereas interpolation datasets are less dependent on this pattern.}
+
+\parabold{Why not compare against transductive TKGE methods directly?} A natural question is whether comparing against static inductive baselines (T-INGRAM, T-ULTRA) rather than against transductive TKGE methods (TComplEx, TLT-KGE, HGE) understates the difficulty of the task. Transductive TKGE methods \emph{cannot operate} under fully-inductive constraints: their scoring functions take the form $f(\mathbf{e}_s, \mathbf{r}_p, \mathbf{e}_o, \mathbf{t}_\tau)$ with all four arguments looked up from ID-indexed embedding tables, which are undefined when $V_{\text{train}} \cap V_{\text{inf}} = \emptyset$, $R_{\text{train}} \cap R_{\text{inf}} = \emptyset$, and $T_{\text{train}} \cap T_{\text{inf}} = \emptyset$. To validate that our architectural choices do not sacrifice performance in the settings where these methods \emph{do} apply, we compare \ModelName{} against them under the transductive setting in Table~\ref{tbl:transductive_comparison}. At a matched parameter budget of roughly 250K parameters, \ModelName{} matches or outperforms TComplEx, TNTComplEx, TLT-KGE, and HGE on ICEWS14 and ICEWS05-15, and is comparable on GDELT. Full-capacity transductive baselines (2--4M parameters) achieve higher absolute numbers, but at a cost in model size that scales linearly with vocabulary---making them impractical for fully-inductive transfer, where the test vocabulary is unknown at training time.
+
+\begin{table}[t]
+    \centering
+    \caption{Transductive link prediction comparison against TKGE baselines. Under matched $\sim$250K parameter budgets, \ModelName{} matches or outperforms TComplEx, TNTComplEx, TLT-KGE, and HGE; these baselines, however, cannot be applied to the fully-inductive setting because their scoring functions depend on ID-indexed embedding tables for unseen entities, relations, and timestamps. Parameter counts refer to each baseline's ICEWS14 configuration; TComplEx, TNTComplEx, TLT-KGE, and HGE require 2--4M parameters at full capacity (see Appendix Table~\ref{tbl:pretraining_full}).}
+    \label{tbl:transductive_comparison}
+    \begin{adjustbox}{width=0.49\textwidth}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Model}} &
+         \multicolumn{2}{c}{\textbf{ICEWS14}} &
+         \multicolumn{2}{c}{\textbf{ICEWS05-15}} & \multicolumn{2}{c}{\textbf{GDELT}} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        & MRR & H@10 & MRR & H@10 & MRR & H@10 \\
+        \midrule
+        TComplEx & 56.2 & 73.2 & 58.0 & 78.1 & 21.4 & 40.1 \\
+        TNTComplEx & 56.0 & 74.0 & 57.3 & 77.6 & 21.9 & 37.5 \\
+        TLT-KGE & \textbf{58.3} & 74.6 & 58.9 & 76.8 & 24.3 & 40.1 \\
+        HGE & 56.9 & 71.2 & \textbf{59.0} & 76.4 & \textbf{24.8} & 40.4 \\
+        \ModelName{} & \textbf{58.3} & \textbf{76.0} & \textbf{59.0} & \textbf{78.7} & 24.5 & \textbf{42.7} \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\parabold{RQ2: Temporal Embedding and Temporal Structural Patterns} To further evaluate the  ability of TE to capture temporal structural patterns, we compare FITTER’s performance with T-ULTRA on two representative temporal patterns: symmetric and evolve. We use pattern subsets from \citep{pan2024hge}
+%\footnote{
+%Symmetric and inverse subsets contain 12,600 and 28,891 quadruples, respectively. Data splits are provided in our codebase under dataset classes \texttt{ICEWS0515\_sym} and \texttt{ICEWS0515\_inv}.} 
+and report results in Table~\ref{tbl:Pattern_performance}. A pair of quadruples is \textit{symmetric} if for $(s, p, o, \tau_1)$, $(o, p, s, \tau_2)$ exists. $(s, p, o, \tau_1)$ \textit{evolves} to $(s, p', o, \tau_2)$ is a special case of temporal transferability across datasets. For both patterns, \ModelName{} consistently outperforms the baseline, which demonstrates that incorporating relative temporal signals as TE-aware message passing enhances its ability to generalize temporal structural patterns.
+
+\begin{table}
+    \centering
+    \caption{
+   Model performance on temporal structural pattern subsets. All models are trained on ICEWS14 and test on ICEWS05-15 subset. 
+    }
+    \label{tbl:Pattern_performance}
+    \begin{adjustbox}{width=0.49\textwidth}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Model}} 
+        & \multicolumn{3}{c}{\textbf{symmetric}} 
+        & \multicolumn{3}{c}{\textbf{evolve}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+        & MRR & H@1 & H@10 & MRR & H@1 & H@10 \\
+        \midrule
+        T-ULTRA      & 52.5         & 39.8 & 85.8    & 46.2         & 32.5       & 73.9 \\
+        \ModelName{} + TE  & \textbf{67.0} & \textbf{53.7}   & \textbf{90.7} & \textbf{59.8} & \textbf{46.7} & \textbf{84.3} \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\parabold{RQ3: Essential Components for TKG representation transfer}
+Table~\ref{tbl:Ablation_Study} presents the ablation study for different components. We organize the ablation into three progressively finer questions: (a) does temporal embedding matter at all, (b) do the global and local branches each contribute, and (c) how is TE best fused with the representation.
+
+\textbf{(a) Temporal embedding is essential.} Removing the temporal embedding entirely---from both relation- and entity-level T-MSG and from the final scoring function---reduces \ModelName{} to a static fully-inductive model over triples, equivalent to T-ULTRA in Table~\ref{tbl:LinkPredictionResults}. Under this full-removal setting, transductive MRR drops from 58.3 to 47.0 ($-$11.3 absolute) and fully-inductive MRR collapses from 42.9 to 11.1 ($-$31.8 absolute). This establishes that temporal modeling is not a cosmetic addition: without TE, the model cannot distinguish $(s, p, o, \tau_1)$ from $(s, p, o, \tau_2)$ and the entire fully-inductive transfer mechanism breaks down.
+
+\textbf{(b) Global and local branches are complementary.} The combination of Global Quadruple Representation (GQR) and Local Quadruple Representation (LQR) is essential for successful TKG structure transfer. Adopting only the Global Quadruple Representation decreases Hits@1 but improves Hits@10, aligning with our assumption that it captures long-term global temporal information. Using only the Local Quadruple Representation significantly reduces Hits@10 but surpasses the GQR-only model on Hits@1, supporting our hypothesis that it captures concurrent interactions of temporal events. Combining both encoders balances local and global information.
+
+\textbf{(c) Fusion strategy is a secondary knob.} The remaining rows in Table~\ref{tbl:Ablation_Study} (\emph{w/o TE-cat}, \emph{with TE-add}, \emph{TTransE}, \emph{TNTComplEx}) modify only \emph{how} temporal information is fused at the prediction stage or which T-MSG variant is used; they all \emph{retain} TE-aware message passing in the relation and quadruple encoders. These variants show only small differences from the original \ModelName{}, indicating that while fusion strategy matters, its effect is nuanced compared to the presence of TE-aware message passing itself. Overall, successful fully-inductive prediction relies on jointly modeling long-term and short-term temporal dependencies through TE-aware message passing and structured representation learning.
+
+
+\begin{table}
+    \centering
+    \caption{Ablation Study for different components. Models are trained on ICEWS14 and then evaluated on ICEWS14 (transductive) and ICEWS05-15 (fully-inductive). The top block establishes the overall contribution of temporal embeddings: \textit{w/o TE (= T-ULTRA)} removes TE from every component (relation T-MSG, entity T-MSG, and final scoring), which reduces \ModelName{} to a static model---equivalent to T-ULTRA in Table~\ref{tbl:LinkPredictionResults}. The middle block isolates the global / local branches. The bottom block studies TE \emph{fusion} strategies and T-MSG variants, \emph{all of which retain} TE-aware message passing: \emph{w/o TE-cat} removes TE concatenation at scoring; \emph{with TE-add} adds TE directly to the representation in Eq~\ref{eq:scorefunctionequation}; \emph{TTransE} and \emph{TNTComplEx} are alternative T-MSG instantiations.
+    }
+    \label{tbl:Ablation_Study}
+        \begin{adjustbox}{width=0.49\textwidth}
+    \begin{tabular}{lcccccc}
+        \toprule
+          \multirow{2}{*}{\textbf{Strategy}}
+        & \multicolumn{3}{c}{\textbf{Transductive}}
+        & \multicolumn{3}{c}{\textbf{Fully-inductive}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+      & \textbf{MRR} & \textbf{H@1} & \textbf{H@10} & \textbf{MRR} & \textbf{H@1} & \textbf{H@10}\\
+        \midrule
+        \ModelName{}  & \textbf{58.3} & \textbf{48.9} & \textbf{76.0}    & \textbf{42.9} & \textbf{35.3} & 55.3 \\
+        w/o TE (= T-ULTRA)  & 47.0 & 34.2 & 72.1 & 11.1 & 12.0 & 15.0 \\
+        \midrule
+        GQR only   &49.2&37.3&72.6     & 37.9 & 25.6 & \textbf{62.6} \\
+        LQR only    &46.5&39.0&60.0     & 40.0 & 32.5 & 52.6 \\
+        \midrule
+        w/o TE-cat &56.3& 47.0&74.8 & 41.5&33.4&53.0 \\
+        with TE-add & 57.3& 47.0 & 75.8 & 42.7& 34.0 & 55.0 \\
+        TTransE &56.3 &45.6 &75.8 & 40.9& 33.3& 54.3\\
+        TNTComplEx & 58.0 &  48.0& 75.8 & 41.3 & 34.3& 55.3\\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
+
+\section{Conclusion}
+We introduce \ModelName{}, which advances beyond existing transductive or semi-inductive approaches to support fully-inductive inference. \ModelName{} exhibits strong universal transferability across diverse time spans, temporal granularities, domains, and prediction tasks, overcoming limitations of prior models that depended on dataset-specific embeddings or temporal structures. Extensive evaluations across multiple scenarios show that \ModelName{} consistently outperforms existing state-of-the-art models in fully-inductive settings. This work marks an important step toward foundation models for temporal knowledge graphs, where inductive generalization is a key requirement. In the future, we plan to explore multi-task training and richer temporal representations to further enhance generalization.
+
+\clearpage
+
+\section*{Limitations}
+
+\label{sec:limitation}
+%Although \ModelName{} demonstrates strong fully-inductive inference performance in cross-dataset scenarios, several limitations remain. First, training on larger graphs does not always lead to improved performance and can be computationally intensive. We hypothesize that variations in temporal patterns across datasets of different sizes may influence results. Second, \ModelName{} does not consider different temporal granularities during training. Third, \ModelName{} is unable to perform relation or time prediction. We aim to explore more efficient architectures and adaptive training strategies to address these challenges in future work. 
+
+Although \ModelName{} demonstrates strong fully-inductive inference performance in cross-dataset scenarios, several limitations remain. First, training on larger graphs does not always lead to improved performance and can be computationally intensive. We hypothesize that variations in temporal patterns across datasets of different scales may influence the effectiveness of representation transfer. Second, \ModelName{} does not explicitly account for heterogeneous temporal granularities during training, which may limit its adaptability to datasets with mixed or irregular time resolutions. Third, while a number of fully-inductive models have been proposed for static knowledge graphs, extending them to temporal settings requires non-trivial architectural modifications, such as time-aware filtering and dual local–global modeling. 
+%Incorporating a large number of such adapted baselines would introduce additional design choices that confound controlled comparison. 
+We therefore focus on representative fully-inductive baselines that can be extended in a straightforward and transparent manner. Extending and integrating other fully-inductive models within our temporal framework is an exciting direction for future research.
+
+
+\section*{Ethical considerations}
+\label{sec:ethics_statement}
+\ModelName{} can be applied to a wide range of tasks and datasets beyond their originally intended scope. Given the sensitive and time-dependent nature of temporal knowledge graphs (TKGs), there is a risk that such models could be used to infer patterns from historical or anonymized temporal data in ways that may compromise privacy or be exploited for surveillance, misinformation, or manipulation. On the positive side, fully-inductive models for TKGs offer significant benefits by enabling transfer ability across domains, datasets, and temporal granularities. This reduces the need to train separate models for each new scenario, lowering the computational cost for training repeated models. 
+
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{anthology,custom}
+% Custom bibliography entries only
+\bibliography{custom}
+
+\appendix
+
+\section{Parameter Count and Complexity}
+From Table~\ref{table:time and space}, we observe that the number of parameters in \ModelName{} is agnostic to the dataset size. Since \ModelName{} does not initialize embeddings based on $|V|$, $|R|$, or $|\Tau|$, but instead relies on a fixed number of relation interactions $|H|$, its parameter count is only related to the embedding dimension $d$. This property makes \ModelName{} especially suitable for transfer learning scenarios.
+
+The time complexity of \ModelName{} is primarily determined by the quadruple encoder, as the number of relations $|R|$ is significantly smaller than the number of entities $|V|$, allowing us to omit the complexity contribution of the relation encoder. Furthermore, since the local entity graph is much smaller than the global entity graph, the computational upper bound is dominated by the global quadruple representation. Utilizing NBFNet~\citep{zhu2021neural} as the encoder, the time complexity for a single layer is $O(|Q|d + |V|d^2)$. For $A$ layers, the total time complexity becomes $O(A(|Q|d + |V|d^2))$.
+
+The memory complexity of \ModelName{} is also linear in the number of edges, expressed as $O(A|Q|d)$, as the quadruple encoder maintains and updates representations for each edge in the temporal knowledge graph.
+
+
+\begin{table*}[h]
+\centering
+    \caption{
+    Parameter number and average training time for \ModelName{}.
+    }
+    \label{table:time and space}
+{ 
+\begin{tabular}{lccccc}
+% \hline
+%   &\multicolumn{9}{c}{\textbf{(Tail/Head) Completion} $(h,r,?,l,\tau)$ and $(?,r,t,l,\tau)$}\cr
+    \toprule
+ Model & Datasets & $d$ & Parameter number\ \ & Batch Size &\ \ Average epoch time(h) \cr 
+ % \hline
+ % \multirow{3}{*}{Ultra}
+ % & ICEWS14&64& 189,313 &1.80  \cr
+ % &ICEWS05-15&64 &189,313&2.25 \cr
+ % &GDELT & 64 & 189,313 &  \cr
+%&TLT-KGE+HGE & 40,657,750 &2.84& 63.4 \cr
+\midrule
+ \multirow{3}{*}{\ModelName{}}  
+ & ICEWS14&64& 247,937 & 16&1.8  \cr
+ &ICEWS05-15& 64 &247,937& 8 &5.2 \cr
+ &GDELT & 64 & 247,937 & 8 & 15.4 \cr
+%&TLT-KGE+HGE & 84,226,750 & 18.72&68.8\cr
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}
+\centering
+    \caption{
+    Detailed statistics of datasets.
+    }
+    \label{table:dataset}
+\begin{tabular}{lcccccc}
+% \hline
+%   &\multicolumn{9}{c}{\textbf{(Tail/Head) Completion} $(h,r,?,l,\tau)$ and $(?,r,t,l,\tau)$}\cr
+  \toprule
+ Dataset &ICEWS14&ICEWS05-15&GDELT&ICEWS18 & YAGO &WIKI\cr
+  \midrule
+ Entities  &7,128 &10,488  &500 &23,033 & 10,623&12,554 \cr
+Relations & 230 & 251  & 20& 256 & 10 &24 \cr
+Times & 365 & 4017 &366 & 303 &189 &232\cr
+Train& 72,826 &386,962 & 2,735,685& 373,018 & 161,540 &539,286\cr
+Validation & 8,941& 46,275 & 341,961& 45,995& 19,523& 67,538\cr 
+Test & 8,963 & 46,092 & 341,961 & 49,995 & 20,026 &63,110\cr 
+    Granularity & Daily & Daily & 15 minutes & Daily & Yearly&Yearly  \cr
+        \bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Full-Capacity Transductive Comparison}
+\label{sec:pretraining_full}
+Table~\ref{tbl:pretraining_full} extends the transductive comparison in Section~\ref{sec:result} (Table~\ref{tbl:transductive_comparison}) by reporting each baseline's full-capacity parameter count as used in its original paper. At full capacity, TComplEx, TNTComplEx, TLT-KGE, and HGE use 2--4M parameters to achieve their reported numbers; \ModelName{} uses only about 250K parameters while remaining competitive or better. This parameter gap highlights two properties of our design: (i) \ModelName{} generates adaptive representations dynamically through temporal-aware conditional message passing rather than storing them in ID-indexed embedding tables, and (ii) its parameter count is independent of vocabulary size, which is precisely the property that enables fully-inductive transfer to unseen entities, relations, and timestamps.
+
+\begin{table*}
+    \centering
+    \caption{Full-capacity transductive comparison with parameter counts. TComplEx, TNTComplEx, TLT-KGE and HGE are reported at their original capacities (2--4M parameters); \ModelName{} at a fixed $\sim$250K parameters.}
+    \label{tbl:pretraining_full}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lccccccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Model}} &
+         \multicolumn{3}{c}{\textbf{ICEWS14}} &
+         \multicolumn{3}{c}{\textbf{ICEWS-0515}} & \multicolumn{3}{c}{\textbf{GDELT}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+        & MRR & H@10 & Parameter Count & MRR & H@10  & Parameter Count& MRR & H@10  & Parameter Count\\
+        \midrule
+        TComplEx & 56.2 & 73.2 &2,035,968 &58.0 & 78.1 & 3,841,792 &21.4 &40.1 & 251,936\\
+        TNTComplEx & 56.0 & 74.0 &2,624,856 &57.3  & 77.6 &3,101,800  &21.9 &37.5 &264,880 \\
+        TLT-KGE & \textbf{58.3}& 74.6& 1,988,800& 58.9&76.8&3,688,000&24.3&40.1&263,840\\
+        HGE &56.9 & 71.2&2,129,520 & \textbf{59.0} &76.4 & 3,842,640& \textbf{24.8}&40.4 & 276,080\\
+        \ModelName{}  & \textbf{58.3} & \textbf{76.0}& 247,937 & \textbf{59.0} & \textbf{78.7}&274,937 &24.5 &\textbf{42.7} & 247,937\\
+        \bottomrule
+    \end{tabular}}
+\end{table*}
+
+\section{Relative Representation Transfer}
+\label{sec:relative_representation}
+ Subgraph (a) in Figure \ref{fig:relative_representation} shows the transfer of relative entity representations. In the left bottom KG, $(\text{South Korea} \xrightarrow{\text { meet }} \text{North Korea} \xrightarrow{\text { negotiate }} \text{US}) \wedge (\text{South Korea} \xrightarrow{\text { dialogue with }} \text{China} \xrightarrow{\text { negotiate }} \text{US})$ implies that $\text{South Korea} \xrightarrow{\text { negotiate }} \text{US}$. Given entity $v_1$, $v_2$, $v_3$, $v_4$, we can learn a structure that $(v_1 \xrightarrow{\text { meet }} v_2 \xrightarrow{\text { negotiate }} v_3) \wedge (v_1 \xrightarrow{\text { dialogue with }} v_4 \xrightarrow{\text { negotiate }} v_3)$ implies that $v_1 \xrightarrow{\text { negotiate }} v_3$ during training. In the right part, we substitute $v_1$, $v_2$, $v_3$, $v_4$ with Germany, India, UK and EU respectively, then we can infer that $\text{Germany} \xrightarrow{\text { negotiate }} \text{UK}$.
+ 
+Subgraph (b) depicts the transfer of relative relation representations. In the left part, the upper relation graph depicts the interaction of relations in the bottom KG: $(\text{dialogue with} \xrightarrow{\text { h2h }} \text{meet} \xrightarrow{\text { t2h }} \text{negotiate}) \wedge (\text{dialogue with} \xrightarrow{\text { t2h }} \text{negotiate})$. Given relation $r_1$, $r_2$, $r_3$, we learn a relational structure: $(r_1 \xrightarrow{\text { h2h }} r_2 \xrightarrow{\text { t2h }} r_3) \wedge (r_1 \xrightarrow{\text { t2h }} r_3)$ during training. In the right part, we substitute $r_1$, $r_2$, $r_3$ with \textit{marries}, \textit{father of} and \textit{lives in} respectively, then we can infer the relational structure for the KG in the right part.
+
+Subgraph (c) depicts the transfer of relative temporal ordering. In the left part, the upper relation graph depicts the relative temporal ordering of quadruples in the bottom TKG: $(\text{dialogue with} \xrightarrow{\Delta \text{=6} } \text{meet} \xrightarrow{\Delta \text{=4}} \text{negotiate}) \wedge (\text{dialogue with} \xrightarrow{\Delta \text{=5}} \text{negotiate})$. Given relation $r_1$, $r_2$, $r_3$, we learn a relational structure: $(r_1 \xrightarrow{\Delta \text{=6}} r_2 \xrightarrow{\Delta \text{=4}} r_3) \wedge (r_1 \xrightarrow{\Delta \text{=5}} r_3)$ during training. In the right part, we substitute $r_1$, $r_2$, $r_3$ with \textit{marries}, \textit{father of} and \textit{lives in} respectively, then we can infer the temporal transition information for the TKG in the right part.
+
+\begin{figure*}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/entity_transfer.pdf}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/relation_transfer.pdf}
+        \caption{}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/temporal_relation_transfer.pdf}
+        \caption{}
+    \end{subfigure}
+    \caption{Relative Representation Transfer}
+    \label{fig:relative_representation}
+\end{figure*}
+
+\section{Evaluation Metrics, Hyperparameter and Training Details}
+\label{sec:parameter}
+We adopt the link prediction task to evaluate our proposed model. During the test step, we follow the procedure of \citep{xu2020tero} to generate candidate quadruples. From a test quadruple $(s,p,o, \tau)$, we replace $s$ with all $\bar{s} \in V$ and $o$ with all $\bar{o} \in V$ to get candidate answer quadruples $(s,p,\bar{o}, \tau)$ and $ (\bar{s},p,o, \tau)$ to queries $(s,p,?,\tau)$ and $(?, p,o,\tau)$. For each query, all candidate answer quadruples will be ranked by their scores using a time-aware filtering strategy \citep{goel2020diachronic}. We evaluate our models with three metrics: Mean Reciprocal Rank (MRR), the mean of the reciprocals of predicted ranks of correct quadruples, and Hits@(1/10), the percentage of ranks not higher than 1/10. For all experiments, the higher the better. 
+
+Our experiments were conducted on 4 NVIDIA A100 GPUs with 48GB of RAM. We set the maximal training epoch as 10 and negative samples as 512. We use a batch size of 16, 2, and 1 for training ICEWS14, ICEWS05-15 and GDELT respectively. We set the dimension size $d$ as 64. We employed the AdamW optimizer and set the learning rate as 0.0005. More details can be seen in Table \ref{table:parameter}. For the baseline methods, we utilized the settings in their original papers. 
+
+\begin{table*}
+\centering
+    \caption{
+    Detailed hyperparameters. $GNN_r$ denotes the relation representation encoder, $GNN_q$ is quadruple representation encoder.
+    }
+    \label{table:parameter}
+{ 
+\begin{tabular}{lccccc}
+% \hline
+\toprule
+Module & Hyperparameter & Pre-training  \cr
+\hline
+    \multirow{4}{*}{$GNN_r$} & \# layers & 6 \cr
+   &  hidden dim & 64 \cr
+   %& MSG & Dual \cr
+   & AGG & sum \cr
+   \hline
+    \multirow{5}{*}{$GNN_e$} & \# layers & 6 \cr
+   &  hidden dim & 64 \cr
+   & T-MSG & TComplEx \cr
+   & AGG & sum \cr
+   & $k$ & ICEWS14:0; ICEWS0515, GDELT:1 \cr
+   & $\beta$ & 10,000 \cr
+\hline   
+  \multirow{2}{*}{Prediction} & $f_{\theta}$ & 2-layer MLP \cr
+  & $\alpha$ & ICEWS14:0.5; ICEWS0515, GDELT:0.8 \cr
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+ 
+\section{Hyperparameter Analysis}
+We conduct a sensitivity analysis of three key hyperparameters, $k$, $\alpha$, and $\beta$ on model performance by pre-training on the ICEWS14 dataset. Figure \ref{fig:hyperparamter_study} presents the MRR and H@10 results under different values of each hyperparameter while keeping all others fixed at their optimal settings.
+
+\textbf{Effect of $k$.}  
+As shown in Figure \ref{fig:hyperparamter_study}(a), increasing $k$, which controls the length of the local entity graph, leads to a gradual decline in both MRR and H@10. As ICEWS14 is a news dataset and contains mainly short-term temporal relations, deeper propagation may  cause oversmoothing and decrease the model's performance.
+
+\textbf{Effect of $\alpha$.}  
+Figure~\ref{fig:hyperparamter_study}(b) shows that performance is highly sensitive to the choice of $\alpha$, which balances the contribution of local and global temporal contexts. Both MRR and H@10 significantly improve as $\alpha$ increases from 0 to 0.5, indicating the benefit of incorporating both types of temporal information. However, performance degrades when $\alpha$ approaches 1, implying that overemphasis on either context harms generalization. The results highlight the importance of maintaining a moderate balance between local and global temporal patterns.
+
+\textbf{Effect of $\beta$.}  
+As illustrated in Figure \ref{fig:hyperparamter_study}(c), the model is highly robust to the choice of $\beta$, which controls the sinusoidal frequency of temporal embeddings. Across a wide range of values—from $10^2$ to $10^6$—MRR and H@10 remain largely stable, with negligible performance fluctuations. 
+
+%This insensitivity implies that the model can tolerate a broad range of $\beta$ values without significant degradation in effectiveness.
+ 
+The hyperparameter analysis reveals that $\alpha$ is the most critical parameter and requires careful tuning to balance local and global temporal information. The choice of $k$ should be dataset-dependent; for datasets characterized by short-term temporal patterns, smaller values of $k$ are preferable. In contrast, the model is relative insensitive to $\beta$, so we set it as 10,000 across all datasets. 
+
+
+
+\begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/k.pdf}
+        \caption{$k$'s performance}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/alpha.pdf}
+        \caption{$\alpha$'s performance}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\linewidth]{figs/beta.pdf}
+        \caption{$\beta$'s performance}
+    \end{subfigure}
+    \caption{MRR and H@10 performance with different $k$, $\alpha$ and $\beta$. We report ICEWS14's pre-training performance and keep all other hyper-parameters as the fixed best setting.}
+    \label{fig:hyperparamter_study}
+\end{figure*}
+
+\section{Case Study}
+\label{sec:case_study}
+\begin{figure*}
+    \centering
+    \begin{subcaptionbox}{Global Quadruple Representation \label{fig:first}}[0.48\textwidth]
+        {\includegraphics[width=\linewidth]{figs/pca_clusters_all.pdf}}
+    \end{subcaptionbox}
+    \hfill
+    \begin{subcaptionbox}{Local Quadruple Representation\label{fig:second}}[0.48\textwidth]
+        {\includegraphics[width=\linewidth]{figs/Local_Quadruple.pdf}}
+    \end{subcaptionbox}
+    \caption{PCA visualizations of five quadruples with (China, Host a visit, ?, ?)}
+    \label{fig:case_study}
+\end{figure*}
+
+To intuitively demonstrate \ModelName{}’s capability in generating compact and distinguishable embeddings, we employ PCA to visualize the distribution of embeddings for five representative quadruples: Q1: (China, Host a Visit, Macky Sall, 2014-02-19), Q2:(China, Host a Visit, Teo Chee Hean, 2014-10-28), Q3: (China, Host a Visit, Chuck Hagel, 2014-04-08), Q4: (China, Host a Visit, Sar Kheng, 2014-06-03), and Q5: (China, Host a Visit, Barack Obama, 2014-12-25), as illustrated in Figure \ref{fig:case_study}. The visualization reveals that the Global Quadruple Representation tends to capture general relational patterns, producing embeddings that are closely clustered for the same query structure (China, Host a Visit, ?, ?). In contrast, the Local Quadruple Representation is more sensitive to immediate temporal context, resulting in more distinctive embeddings across different time points. This dual representation mechanism highlights \ModelName{}’s strength in capturing both global structural semantics and local temporal dynamics. For example, for Q5, Barack Obama is frequently the tail entity for similar queries, leading the global encoder to assign him a high probability and correctly predict the answer. Meanwhile, in Q1, a supporting local event (Macky Sall, Make a Visit, China, 2014-02-18) appears in the surrounding context, enabling the local quadruple encoder to identify Macky Sall correctly. However, the absence of any relevant local events involving Teo Chee Hean in the Q2 causes the model to mispredict Barack Obama.
+
+\section{Theoretical Analysis}
+\label{sec:theoretical_analysis}
+In this section, we provide a theoretical analysis demonstrating the model’s ability to transfer across time and effectively capture a variety of periodic patterns.
+
+\paragraph{Temporal Transferability}
+As illustrated in Figure \ref{fig:temporal_relation_transfer} and Figure \ref{fig:relative_representation}, the temporal difference is the transferable information in TKGs. Therefore, we expect that such transferability must be followed in the time embedding space. 
+Here, we aim to show that if four time points' indices—$\tau_1, \tau_2$ in the training graph and $\tau'_1, \tau'_2$ in the test graph—hold $\Delta T = \tau_2 - \tau_1 = \Delta T' =  \tau'_2 - \tau'_1$, then we expect that such transferability is preserved via sinusoidal positional encoding in the form of Euclidean distance
+\(\|\mathrm{TE}(\tau_2)-\mathrm{TE}(\tau_1)\| = \|\mathrm{TE}(\tau'_2)-\mathrm{TE}(\tau'_1)\|\)
+that is governed solely by their time difference $\Delta T$, rather than the
+absolute times.  
+
+The following theorem states and proves this: 
+
+\begin{theorem}[Time-Shift Invariance in Sinusoidal Positional Embeddings]
+Let \(d\in\mathbb{N}\) be \emph{even} and fix positive frequencies
+\(\omega_0,\omega_1,\dots,\omega_{\frac{d}{2}-1}>0\).
+Define the \emph{sinusoidal temporal embedding}
+\(\mathrm{TE}:\mathbb{N}\to\mathbb{R}^{d}\) component-wise by
+% \[
+%   \bigl[\mathrm{TE}(t)\bigr]_{2n}   \;=\;\sin\!\bigl(\omega_n\,t\bigr),
+%   \quad
+%   \bigl[\mathrm{TE}(t)\bigr]_{2n+1} \;=\;\cos\!\bigl(\omega_n\,t\bigr),
+%   \quad 0\le n<\tfrac{d}{2}.
+% \]
+
+\[
+\begin{aligned}
+\bigl[\mathrm{TE}(t)\bigr]_{2n}   &= \sin\!\bigl(\omega_n\,t\bigr), \\
+\bigl[\mathrm{TE}(t)\bigr]_{2n+1} &= \cos\!\bigl(\omega_n\,t\bigr),
+\qquad 0 \le n < \tfrac{d}{2}.
+\end{aligned}
+\]
+
+
+For any four time-points indices \(\tau_1,\tau_2,\tau'_1,\tau'_2\in\mathbb{N}\) set
+\[
+  \Delta_\tau \;:=\; \tau_2-\tau_1,
+  \qquad
+  \Delta_\tau' \;:=\; \tau'_2-\tau'_1.
+\]
+If \(\Delta_\tau=\Delta_\tau'\) then
+\[
+  \bigl\|\mathrm{TE}(\tau_2)-\mathrm{TE}(\tau_1)\bigr\|
+  \;=\;
+  \bigl\|\mathrm{TE}(\tau'_2)-\mathrm{TE}(\tau'_1)\bigr\|.
+\]
+That is, the Euclidean distance between two sinusoidal embeddings
+depends \emph{only} on the time difference, not on the absolute
+timestamps.
+\end{theorem}
+
+\begin{proof}[Step-by-step proof]
+
+\smallskip
+\hrule\smallskip
+\noindent
+
+Fix an index \(n\in\{0,\dots,\tfrac{d}{2}-1\}\) and two times
+\(t_1,t_2\in\mathbb{N}\).  Denote
+\[
+  \Delta = t_2-t_1,
+  \qquad
+  \Sigma = t_1+t_2.
+\]
+Using the standard sum-and-difference identities,
+\begin{align*}
+  \sin(\omega_n t_2)-\sin(\omega_n t_1)
+  &= 2\,
+     \sin\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr)\,
+     \cos\!\Bigl(\tfrac{\omega_n\Sigma}{2}\Bigr), \\[6pt]
+  \cos(\omega_n t_2)-\cos(\omega_n t_1)
+  &= -\,2\,
+     \sin\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr)\,
+     \sin\!\Bigl(\tfrac{\omega_n\Sigma}{2}\Bigr).
+\end{align*}
+
+Thus, the squared contribution of this frequency to the
+Euclidean distance is
+% \[
+%   \bigl[\sin(\omega_n t_2)-\sin(\omega_n t_1)\bigr]^2
+%   + \bigl[\cos(\omega_n t_2)-\cos(\omega_n t_1)\bigr]^2
+%   \;=\;
+%   4\,\sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr),
+% \]
+\[
+\begin{aligned}
+&\bigl[\sin(\omega_n t_2)-\sin(\omega_n t_1)\bigr]^2
+ + \bigl[\cos(\omega_n t_2)-\cos(\omega_n t_1)\bigr]^2 \\
+&\qquad = 4\,\sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr).
+\end{aligned}
+\]
+
+because \(\cos^2+\sin^2=1\) removes any dependence on
+\(\Sigma\).
+
+Summing over all \(n\) gives
+% \[
+%   \bigl\|\mathrm{TE}(t_2)-\mathrm{TE}(t_1)\bigr\|^2
+%   \;=\;
+%   \sum_{n=0}^{\tfrac{d}{2}-1}
+%     4\,\sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr)
+%   \;=\;
+%   4\sum_{n=0}^{\tfrac{d}{2}-1}
+%     \sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr),
+% \]
+\[
+\begin{aligned}
+\bigl\|\mathrm{TE}(t_2)-\mathrm{TE}(t_1)\bigr\|^2
+&= \sum_{n=0}^{\tfrac{d}{2}-1}
+   4\,\sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr) \\
+&= 4\sum_{n=0}^{\tfrac{d}{2}-1}
+   \sin^2\!\Bigl(\tfrac{\omega_n\Delta}{2}\Bigr).
+\end{aligned}
+\]
+
+which is a function of \(\Delta=t_2-t_1\) alone.
+Consequently, if \(\tau_2-\tau_1=\tau'_2-\tau'_1\) then
+\(\Delta_\tau=\Delta_\tau'\) and
+% \[
+%   \bigl\|\mathrm{TE}(\tau_2)-\mathrm{TE}(\tau_1)\bigr\|^2
+%   = 4\sum_{n}
+%       \sin^2\!\Bigl(\tfrac{\omega_n\Delta_\tau}{2}\Bigr)
+%   = 4\sum_{n}
+%       \sin^2\!\Bigl(\tfrac{\omega_n\Delta_\tau'}{2}\Bigr)
+%   = \bigl\|\mathrm{TE}(\tau'_2)-\mathrm{TE}(\tau'_1)\bigr\|^2.
+% \]
+
+\begin{align}
+\bigl\|\mathrm{TE}(\tau_2) - \mathrm{TE}(\tau_1)\bigr\|^2 
+&= 4 \sum_n \sin^2\!\left( \tfrac{\omega_n \Delta_\tau}{2} \right) \notag \\
+&= 4 \sum_n \sin^2\!\left( \tfrac{\omega_n \Delta_\tau'}{2} \right) \notag \\
+&= \bigl\|\mathrm{TE}(\tau_2') - \mathrm{TE}(\tau_1')\bigr\|^2. \tag{5}
+\end{align}
+
+Taking square roots results in the claimed equality of norms.
+\end{proof}
+
+\paragraph{Capturing Diverse Periodicities and Frequencies}
+Temporal facts expressed as $(s, p, o, \tau)$, where $\tau \in \mathbb{T}$ represents the time annotation, can capture periodic phenomena, such as the Olympic Games occurring every four years or annual events like the Nobel Prize ceremonies.
+%Conversely, non-periodic temporal facts record singular historical events—for instance, the United States Declaration of Independence or the Battle of Gettysburg —which do not exhibit regular, recurring patterns.
+Modeling diverse periodic %and non-periodic 
+behaviors is crucial in the fully-inductive transfer learning, as it enables systems to accurately represent and analyze the dynamic evolution of diverse relationships and events. 
+In this section, we prove that \ModelName{} is capable of capturing periodic (with different frequencies) 
+%and non-periodic 
+temporal facts.   
+In the following theorem, we prove that the scorer in Equation \ref{eq:scorefunctionequation} can capture and express various frequencies even if we assume there $f_{\theta}$ is simply a linear function (with $m$ linear nodes for representing $m$ different frequencies). For simplicity, we loosely use $\tau$ as the timestamp index $i$ in $\tau_i$ in the following.
+
+\begin{theorem}[Multi-Frequency Affine Scorer
+%:compatibility $\Longleftrightarrow$ existence
+]
+\label{thm:multi-frequency}
+Let
+\begin{itemize}
+    \item $T>1$ be an integer time horizon ;
+    \item $d_{\mathrm{PE}}\ge T$ be an even positional–encoding dimension;
+    \item $P_1,\dots ,P_m,$ such that $P_i\mid T$ for every $i=1,\dots ,m,$ is a family of positive integers.
+    \item 
+    $[\mathrm{TE}(\tau)]_{2n}   = \sin(\omega_n\tau),
+            \qquad
+            [\mathrm{TE}(\tau)]_{2n+1} = \cos(\omega_n\tau),
+            \qquad
+            0\le n < \tfrac{d_{\mathrm{PE}}}{2},$
+             with arbitrary real frequencies $\omega_0,\dots ,\omega_{d_{\mathrm{PE}}/2-1}$, be (standard) sinusoidal positional encoding defined for any $\tau$.
+
+    \item $G = \{V_1,\dots,V_m\}\subset\mathbb{R}^{d_V}$ be $m$ fixed context vectors and,
+    \item  $g_i : \{0,1,\dots ,T-1\}\longrightarrow \mathbb{R}$
+ be a \emph{non-constant} sequence for each $i=1,\dots ,m$, that we extend to all $\mathbb{Z}$ by $P_i$-periodicity:
+\[
+  g_i(\tau) := g_i\!\bigl(\tau\bmod P_i\bigr),
+  \qquad \tau\in\mathbb{Z}.
+\]
+%     \item and \[
+%   M \;=\;
+%   \begin{pmatrix}
+%     \mathrm{TE}(0)^\top\\
+%     \mathrm{TE}(1)^\top\\
+%     \vdots\\
+%     \mathrm{TE}(T-1)^\top
+%   \end{pmatrix}
+%   \in\mathbb{R}^{T\times d_{\mathrm{PE}}},
+%   \qquad
+%   B^{(i)}
+%   =
+%   \begin{pmatrix}
+%     \mathrm{TE}(P_i)^\top    - \mathrm{TE}(0)^\top\\
+%     \mathrm{TE}(P_i+1)^\top  - \mathrm{TE}(1)^\top\\
+%     \vdots\\
+%     \mathrm{TE}(T-1+P_i)^\top- \mathrm{TE}(T-1)^\top
+%   \end{pmatrix}
+%   \in\mathbb{R}^{T\times d_{\mathrm{PE}}}.
+% \] 
+
+\begin{align}
+M &= 
+\begin{pmatrix}
+\mathrm{TE}(0)^\top \\
+\mathrm{TE}(1)^\top \\
+\vdots \\
+\mathrm{TE}(T\!-\!1)^\top
+\end{pmatrix}
+\in \mathbb{R}^{T \times d_{\mathrm{PE}}}, \notag \\[6pt]
+B^{(i)} &= 
+\begin{pmatrix}
+\mathrm{TE}(P_i)^\top    - \mathrm{TE}(0)^\top \\
+\mathrm{TE}(P_i\!+\!1)^\top  - \mathrm{TE}(1)^\top \\
+\vdots \\
+\mathrm{TE}(T\!-\!1\!+\!P_i)^\top - \mathrm{TE}(T\!-\!1)^\top
+\end{pmatrix}
+\in \mathbb{R}^{T \times d_{\mathrm{PE}}}. \notag
+\end{align}
+
+be encoding matrices, we stack $B^{(i)}$ block-diagonally:
+\[
+  \widetilde B := \operatorname{diag}\!\bigl(B^{(1)},\dots ,B^{(m)}\bigr)
+  \in\mathbb{R}^{mT\times m\,d_{\mathrm{PE}}}.
+\]
+
+    
+\end{itemize}
+
+
+\medskip
+\noindent
+
+
+\medskip
+\noindent
+
+
+\medskip
+\noindent
+% \textbf{Full–row–rank remark.}  
+% The proofs below do \emph{not} require\footnote{We keep the comment because full rank can be useful for subsequent uniqueness or least-squares considerations.} the condition $\operatorname{rank}M=T$; nevertheless one may keep it to rule out degenerate data sets in which no non-constant target can ever be matched.
+
+\bigskip
+\noindent
+Define
+\[
+  g:=
+  \begin{pmatrix}
+    g_1\\
+    \vdots\\
+    g_m
+  \end{pmatrix}
+  \in\mathbb{R}^{mT},
+  \quad
+  w_{\mathrm{PE}}:=
+  \begin{pmatrix}
+    w_{\mathrm{PE}}^{(1)}\\
+    \vdots\\
+    w_{\mathrm{PE}}^{(m)}
+  \end{pmatrix}
+  \in\mathbb{R}^{m\,d_{\mathrm{PE}}}.
+\]
+
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=*,itemsep=4pt]
+  \item \textbf{Compatibility \((\mathcal{C})\).}\;  
+        There exists $w_{\mathrm{PE}}\in\mathbb{R}^{m\,d_{\mathrm{PE}}}$ solving the linear system
+        \[
+          \boxed{\;
+          \begin{pmatrix}
+            I_m\!\otimes\! M \\[4pt]
+            \widetilde B
+          \end{pmatrix}
+          w_{\mathrm{PE}}
+          =
+          \begin{pmatrix}
+            g\\[3pt]0
+          \end{pmatrix}}
+          \tag{$\mathcal{C}$}
+        \]
+        where $I_m\otimes M$ is the block-diagonal Kronecker product whose $i$-th diagonal block equals $M$.
+  \item \textbf{Existence of a scorer \((\mathcal{S})\).}\;  
+        There exist parameters
+        \[
+          \theta
+          \;=\;
+          \bigl(W_{\mathrm{PE}},\,w_V,\,b\bigr)
+          \in
+          \mathbb{R}^{d_{\mathrm{PE}}\times m}
+          \times\mathbb{R}^{d_V}
+          \times\mathbb{R}
+        \]
+        such that the affine map
+        \[
+          f_\theta\bigl(V,\mathrm{TE}(\tau)\bigr)
+          :=
+          w_V^\top V
+          \;+\;
+          W_{\mathrm{PE}}^\top\,\mathrm{TE}(\tau)
+          \;+\;
+          b
+          \;\in\mathbb{R}^{m}
+        \]
+        obeys, for each $i=1,\dots ,m$,
+        \begin{enumerate}[label=\textup{(\roman*)}]
+          \item $P_i$-periodicity in $\tau\in\mathbb{Z}$;
+          \item non-constancy as a function of $\tau$;
+          \item interpolation on the basic window:
+                \[
+                  \bigl[f_\theta\!\bigl(V_i,\mathrm{TE}(\tau)\bigr)\bigr]_i
+                  \;=\;
+                  w_V^\top V_i + g_i(\tau),
+                  \qquad
+                  0\le\tau<T.
+                \]
+        \end{enumerate}
+\end{enumerate}
+
+Given $\mathcal{C}$ and $\mathcal{S}$, the following holds
+\begin{center}
+\framebox{\(\mathcal{C}\;\Longleftrightarrow\;\mathcal{S}\)}.
+\end{center}
+
+\bigskip
+\noindent
+When these equivalent conditions hold one may choose \emph{any} solution $w_{\mathrm{PE}}$ of~\((\mathcal{C})\), set
+\[
+  W_{\mathrm{PE}}
+  :=
+  \bigl[w_{\mathrm{PE}}^{(1)}\;\cdots\;w_{\mathrm{PE}}^{(m)}\bigr],
+  \qquad
+  b=0,
+\]
+and pick an arbitrary $w_V$; the resulting $\theta$ satisfies \(\mathcal{S}\).
+\end{theorem}
+
+
+
+\begin{proof}[Step-by-step proof of \(\mathcal{C}\Longleftrightarrow\mathcal{S}\)]
+We write $w_{\mathrm{PE}}=(w_{\mathrm{PE}}^{(1)},\dots ,w_{\mathrm{PE}}^{(m)})$ with
+each block $w_{\mathrm{PE}}^{(i)}\in\mathbb{R}^{d_{\mathrm{PE}}}$.
+
+\smallskip
+\hrule\smallskip
+\noindent
+\textbf{Part I: \(\mathcal{C}\;\Longrightarrow\;\mathcal{S}\).}
+Assume a vector $w_{\mathrm{PE}}$ satisfies system~\((\mathcal{C})\). 
+Here, we show that if the compatibility condition holds, then a scorer exists. We divide the proof into four parts as follows: 
+
+
+\begin{enumerate}[label=\textbf{Step~\arabic*:},leftmargin=*,itemsep=6pt]
+\item The top block $(I_m\otimes M)w_{\mathrm{PE}}=g$ is equivalent to
+      \[
+        M\,w_{\mathrm{PE}}^{(i)} \;=\; g_i \Big|_{\,0\le\tau<T},
+        \quad
+        i=1,\dots ,m.
+      \tag{1}
+      \]
+\item %\emph{$P_i$-periodicity of each component.}\;  
+      The block $\widetilde B\,w_{\mathrm{PE}}=0$ gives for every $i$
+\[
+\begin{aligned}
+B^{(i)}\,w_{\mathrm{PE}}^{(i)} = 0
+&\;\Longrightarrow\;\\
+&w_{\mathrm{PE}}^{(i)\top}
+\bigl(\mathrm{TE}(\tau+P_i)-\mathrm{TE}(\tau)\bigr)=0,  \\
+&0 \le \tau < T.
+\end{aligned}
+\]
+
+      Thus
+      \[
+        w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau+P_i)
+        =w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau),
+        \quad 0\le\tau<T.
+        \tag{2}
+      \]
+      Replacing $\tau$ by $\tau+P_i$ and iterating $k$ times shows
+      % \[
+      %   w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau+kP_i)
+      %   = w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau),
+      %   \quad
+      %   \forall\tau\in\{0,\dots ,T-1\},\;k\in\mathbb{Z},
+      % \]
+      \[
+\begin{aligned}
+w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau+kP_i)
+&= w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau), \\
+&\forall\,\tau\in\{0,\dots,T-1\},\; k\in\mathbb{Z}.
+\end{aligned}
+\]
+
+      i.e., $P_i$-periodicity on \emph{all} integers.
+\item %\emph{Identify the periodic function on $\mathbb{Z}$.}\;
+      Combine~(1) with periodicity: for every $\tau\in\mathbb{Z}$
+      \[
+        w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau)
+        = g_i\!\bigl(\tau\bmod P_i\bigr).
+        \tag{3}
+      \]
+\item %\emph{Assemble the scorer.}\;
+      Define
+      % \[
+      %   W_{\mathrm{PE}}
+      %   :=
+      %   \bigl[w_{\mathrm{PE}}^{(1)}\;\cdots\;w_{\mathrm{PE}}^{(m)}\bigr],
+      %   \quad
+      %   b:=0,
+      %   \quad
+      %   \text{choose any }w_V\in\mathbb{R}^{d_V}.
+      % \]
+      \[
+\begin{aligned}
+W_{\mathrm{PE}}
+&:= \bigl[w_{\mathrm{PE}}^{(1)}\;\cdots\;w_{\mathrm{PE}}^{(m)}\bigr], \\
+&\qquad b := 0,\quad \text{choose any } w_V \in \mathbb{R}^{d_V}.
+\end{aligned}
+\]
+
+      Then
+      \[
+        f_\theta\bigl(V,\mathrm{TE}(\tau)\bigr)
+        =
+        w_V^\top V
+        +
+        \begin{pmatrix}
+          w_{\mathrm{PE}}^{(1)\top}\mathrm{TE}(\tau)\\[-1pt]
+          \vdots\\[-1pt]
+          w_{\mathrm{PE}}^{(m)\top}\mathrm{TE}(\tau)
+        \end{pmatrix},
+      \]
+      whose $i$-th component equals the right-hand side of~(3).  
+      Therefore:
+      a) it is $P_i$-periodic by construction;  
+      b) it is non-constant because each $g_i$ is non-constant;  
+      c) on $0\le\tau<T$, (3) reduces to \(w_{\!V}^{\top}V_i+g_i(\tau)\).
+      Hence \(\mathcal{S}\) holds.
+\end{enumerate}
+
+\smallskip
+\hrule\smallskip
+\noindent
+\textbf{Part II: \(\mathcal{S}\;\Longrightarrow\;\mathcal{C}\).}
+
+Conversely, suppose parameters \(\theta=(W_{\mathrm{PE}},w_V,b)\) satisfy \(\mathcal{S}\).
+Write the columns as
+\(
+  W_{\mathrm{PE}}=[\,w_{\mathrm{PE}}^{(1)}\mid\cdots\mid w_{\mathrm{PE}}^{(m)}].
+\)
+
+\begin{enumerate}[label=\textbf{Step~\arabic*:},leftmargin=*,itemsep=6pt]
+\item %\emph{Matching on the basic window.}\;
+      Evaluating property~(iii) at $0\le\tau<T$ gives
+      \[
+        M\,w_{\mathrm{PE}}^{(i)} = g_i \Big|_{\,0\le\tau<T},
+        \quad
+        i=1,\dots ,m.
+        \tag{4}
+      \]
+\item \emph{$P_i$-periodicity implies the $B^{(i)}$ equations.}\;
+      Property (i) yields, for every integer $\tau$,
+      \(
+        w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau+P_i)=
+        w_{\mathrm{PE}}^{(i)\top}\mathrm{TE}(\tau)
+      \).
+      Specialising to $\tau=0,\dots ,T-1$ one obtains
+      \(
+        B^{(i)}\,w_{\mathrm{PE}}^{(i)}=0
+      \).
+\item %\emph{Stack the blocks.}\;
+      Collecting (4) for all $i$ and the $B^{(i)}$ equations in a single vector $w_{\mathrm{PE}}$ yields exactly system~\((\mathcal{C})\).  Thus \(\mathcal{C}\) holds.
+\end{enumerate}
+
+\smallskip
+\hrule\smallskip
+\noindent
+Both directions are proven; therefore \(\mathcal{C}\Longleftrightarrow\mathcal{S}\).  
+The final comment about choosing $(W_{\mathrm{PE}},w_V,b)$ is precisely the construction in Part I, Step 4.
+\end{proof}
+
+
+Following Theorem \ref{thm:multi-frequency}, we are interested in knowing under which conditions the compatibility condition holds itself, i.e., when the system has a solution.
+
+\begin{theorem}[Universal Compatibility under harmonically–aligned frequencies]%
+\label{thm:compat-always}
+Fix
+\[
+  T>1,\qquad d_{\mathrm{PE}}\ge T,\qquad
+  P_1,\dots ,P_m\in\mathbb N,\;\;P_i\mid T.
+\]
+
+\medskip
+\noindent
+Let \(L:=\operatorname{lcm}(P_1,\dots ,P_m)\)\footnote{least common multiple} and choose \emph{any} collection of
+integers \(k_0,k_1,\dots ,k_{d_{\mathrm{PE}}/2-1}\).
+Define the frequencies
+\[
+  \omega_n \;:=\; \frac{2\pi k_n}{L},
+  \qquad 0\le n<\tfrac{d_{\mathrm{PE}}}{2},
+\]
+and build the sinusoidal positional encoding
+\[
+  [\mathrm{TE}(\tau)]_{2n}   = \sin(\omega_n\tau),
+  \quad
+  [\mathrm{TE}(\tau)]_{2n+1} = \cos(\omega_n\tau),
+   \tau\in\mathbb N.
+\]
+
+Form the matrices as follows
+\begin{align}
+M &= 
+\begin{pmatrix}
+\mathrm{TE}(0)^\top \\
+\vdots \\
+\mathrm{TE}(T{-}1)^\top
+\end{pmatrix}
+\in \mathbb{R}^{T \times d_{\mathrm{PE}}}, \tag{9} \\[6pt]
+B^{(i)} &= 
+\begin{pmatrix}
+\mathrm{TE}(P_i)^\top - \mathrm{TE}(0)^\top \\
+\vdots \\
+\mathrm{TE}(T{-}1{+}P_i)^\top - \mathrm{TE}(T{-}1)^\top
+\end{pmatrix}
+\in \mathbb{R}^{T \times d_{\mathrm{PE}}}. \tag{10}
+\end{align}
+
+For these frequencies, every \(B^{(i)}\) vanishes identically; hence, the stacked
+compatibility system
+\[
+  \begin{pmatrix}
+    I_m\otimes M \\[4pt] \mathrm{diag}(B^{(1)},\dots ,B^{(m)})
+  \end{pmatrix}
+  w_{\mathrm{PE}}
+  =
+  \begin{pmatrix}
+    g\\[3pt]0
+  \end{pmatrix}
+  \tag{$\mathcal{C}$}
+\]
+is always solvable, regardless of the choice of \emph{any} target sequences
+\(g_i\colon\{0,\dots ,T-1\}\to\mathbb R\).
+\end{theorem}
+
+\smallskip
+\hrule\smallskip
+\noindent
+
+\begin{proof}[We present the Step-by-step proof as follows.]
+
+\textbf{Step 1.  Encoding is \(L\)-periodic.}
+Because \(\omega_n L=2\pi k_n\),
+\[
+  \sin(\omega_n(\tau+L))=\sin(\omega_n\tau),\quad
+  \cos(\omega_n(\tau+L))=\cos(\omega_n\tau),
+\]
+\(\forall\tau\in\mathbb Z\), so \(\mathrm{TE}(\tau+L)=\mathrm{TE}(\tau)\).
+
+\smallskip
+\textbf{Step 2.  Encoding is also \(P_i\)-periodic.}
+Each \(P_i\) divides \(L\), hence \(\mathrm{TE}(\tau+P_i)=\mathrm{TE}(\tau)\).
+Therefore
+\[
+  B^{(i)}=0\in\mathbb R^{T\times d_{\mathrm{PE}}},
+  \qquad i=1,\dots ,m.
+\]
+
+\smallskip
+\textbf{Step 3.  Compatibility degenerates to a single block.}
+With every \(B^{(i)}\) equal to zero, system \((\mathcal{C})\) becomes
+\[
+  (I_m\otimes M)\,w_{\mathrm{PE}} \;=\; g .
+  \tag{$\mathcal{C}'$}
+\]
+
+\smallskip
+\textbf{Step 4.  Solve the reduced system.}
+Write \(w_{\mathrm{PE}}=(w_{\mathrm{PE}}^{(1)},\dots ,w_{\mathrm{PE}}^{(m)})\)
+and \(g=(g_1,\dots ,g_m)\) with blocks in \(\mathbb R^{T}\).
+The Kronecker structure of \(I_m\otimes M\) splits \((\mathcal{C}')\) into
+\(m\) independent systems
+\[
+  M\,w_{\mathrm{PE}}^{(i)} = g_i,\qquad i=1,\dots ,m.
+  \tag{$\mathcal{C}_i$}
+\]
+Because \(d_{\mathrm{PE}}\ge T\), the rows of \(M\) are linearly dependent
+at worst; pick any right inverse \(M^{+}\) (for instance the Moore–Penrose
+pseudoinverse).  Then
+\[
+  w_{\mathrm{PE}}^{(i)} := M^{+}g_i
+  \quad (i=1,\dots ,m)
+\]
+solves each \((\mathcal{C}_i)\), and hence \(w_{\mathrm{PE}}\) solves the full
+system \((\mathcal{C})\).
+
+\smallskip
+\textbf{Step 5.  Conclusion.}
+Compatibility holds \emph{for every choice of data} \(\{g_i\}\)
+once the frequencies obey \(\omega_n=\tfrac{2\pi k_n}{L}\).
+\end{proof}
+
+\end{document}
